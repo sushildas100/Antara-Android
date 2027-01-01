@@ -113,10 +113,10 @@
     <string name="dolby_atmos_open_failed">Dolby Atmos ayarları açılamadı</string>
     <string name="update_available">Güncelleme mevcut: v%1$s</string>
     <string name="software_update">Yazılım Güncellemesi</string>
-    <string name="update_available_body">bitchord %1$s indirilmeye hazır.</string>
-    <string name="update_downloading_body">bitchord %1$s indiriliyor…</string>
-    <string name="update_ready_body">bitchord %1$s yüklenmeye hazır.</string>
-    <string name="update_failed_body">bitchord %1$s indirilemedi.</string>
+    <string name="update_available_body">Antara %1$s indirilmeye hazır.</string>
+    <string name="update_downloading_body">Antara %1$s indiriliyor…</string>
+    <string name="update_ready_body">Antara %1$s yüklenmeye hazır.</string>
+    <string name="update_failed_body">Antara %1$s indirilemedi.</string>
     <string name="download_now">Şimdi İndir</string>
     <string name="install_now">Şimdi Yükle</string>
     <string name="later">Daha sonra</string>
@@ -148,7 +148,7 @@
     <string name="widget_previous">Önceki</string>
     <string name="widget_artwork">Albüm kapağı</string>
     <string name="widget_nothing_played">Henüz bir şey çalınmadı</string>
-    <string name="widget_open_bitchord">Antara\'u Aç</string>
+    <string name="widget_open_antara">Antara\'u Aç</string>
     <string name="widget_preview_title">Şarkı adı</string>
     <string name="widget_preview_artist">Sanatçı</string>
     <string name="widget_pill_label">Şu an çalıyor 4×1</string>
@@ -394,7 +394,7 @@
     <string name="starting">Başlatılıyor</string>
     <string name="start_radio">Radyoyu başlat</string>
     <string name="radio_started">%1$s radyosu başlatıldı</string>
-    <string name="saved_to_bitchord_folder">Müzik/Antara klasörüne kaydedildi</string>
+    <string name="saved_to_antara_folder">Müzik/Antara klasörüne kaydedildi</string>
     <string name="nothing_downloading">İndirilen bir şey yok</string>
     <string name="nothing_to_explore">Şu anda keşfedilecek bir şey yok</string>
     <string name="no_youtube_music_results">YouTube Music\'ten sonuç yok</string>
@@ -774,7 +774,7 @@
     </plurals>
     <string name="no_local_albums">Burada henüz bir albüme veya çalma listesine ait bir şey yok. Tam bir albüm veya çalma listesi indir, burada görünecek.</string>
     <string name="play_your_replay">Replay\'ini çal</string>
-    <string name="counted_on_device_with_bitchord">Bu cihazda Antara ile sayıldı</string>
+    <string name="counted_on_device_with_antara">Bu cihazda Antara ile sayıldı</string>
     <string name="this_month">Bu ay</string>
     <string name="this_year">Bu yıl</string>
     <string name="all_time">Tüm zamanlar</string>
@@ -1731,4 +1731,13 @@
     <string name="connect_footer">Aynı Wi-Fi veya Ethernet ağında, bu telefonun erişim noktasında ve USB üzerinden internet paylaşımında çalışır. Eşleştirilen bilgisayar, yeniden başlatma veya IP adresi değişikliğinden sonra bile kendiliğinden yeniden bağlanır.</string>
     <string name="connect_download_pc">Bilgisayar için Antara\'u indir</string>
     <string name="connect_download_pc_subtitle">Masaüstü uygulaması, GitHub\'da ücretsiz</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_developed_by">Geliştiren: %1$s</string>
+    <string name="about_source_code">Kaynak kodu</string>
+    <string name="about_developer">Geliştirici</string>
+    <string name="about_whats_new">Yenilikler</string>
+    <string name="about_licences">Lisanslar</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n© 2026 Kushagra Singh ve BitChord katkıcılarının kodunu içerir.\n\nGNU Genel Kamu Lisansı v3 kapsamında özgür yazılımdır, garanti verilmez. Bu lisans kapsamında paylaşabilir ve değiştirebilirsiniz. Kaynak kodu ve tüm bildirimler GitHub üzerindedir.</string>
+    <string name="auto_update">Otomatik güncellemeler</string>
+    <string name="auto_update_subtitle">Antara kullanılmadığında yeni sürümleri yükler. Kapalıyken Antara önce size sorar.</string>
 </resources>

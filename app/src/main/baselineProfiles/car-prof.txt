@@ -2,21 +2,21 @@
 # only a trusted controller such as Android Auto may bind the library session, so the generator
 # can't record it. Without these rules the car path is only precompiled while a blanket
 # wildcard profile is in place.
-HSPLcom/music/bitchord/playback/PlaybackService$MediaLibraryCallback;->**(**)**
-HSPLcom/music/bitchord/playback/PlaybackService$MediaLibraryCallback$*;->**(**)**
-HSPLcom/music/bitchord/playback/CarArtwork;->**(**)**
-HSPLcom/music/bitchord/playback/CarArtworkProvider;->**(**)**
-HSPLcom/music/bitchord/playback/ShortLivedCache;->**(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*forCar*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*withInlineCovers*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*createFolderItem*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*createGridPlaylistItem*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*createInfoItem*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*loadFailedItem*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*autoBrowseItems*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*browsePage*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*fetchBrowsePage*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*browseItemToGridItem*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*buildContentStyleBundle*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*playableStyleFor*(**)**
-HSPLcom/music/bitchord/playback/PlaybackService;->*paginate*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService$MediaLibraryCallback;->**(**)**
+HSPLcom/sushil/antara/playback/PlaybackService$MediaLibraryCallback$*;->**(**)**
+HSPLcom/sushil/antara/playback/CarArtwork;->**(**)**
+HSPLcom/sushil/antara/playback/CarArtworkProvider;->**(**)**
+HSPLcom/sushil/antara/playback/ShortLivedCache;->**(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*forCar*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*withInlineCovers*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*createFolderItem*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*createGridPlaylistItem*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*createInfoItem*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*loadFailedItem*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*autoBrowseItems*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*browsePage*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*fetchBrowsePage*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*browseItemToGridItem*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*buildContentStyleBundle*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*playableStyleFor*(**)**
+HSPLcom/sushil/antara/playback/PlaybackService;->*paginate*(**)**

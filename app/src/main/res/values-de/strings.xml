@@ -108,10 +108,10 @@
     <string name="dolby_atmos_open_failed">Dolby-Atmos-Einstellungen konnten nicht geöffnet werden</string>
     <string name="update_available">Update verfügbar: v%1$s</string>
     <string name="software_update">Softwareupdate</string>
-    <string name="update_available_body">bitchord %1$s steht zum Download bereit.</string>
-    <string name="update_downloading_body">bitchord %1$s wird heruntergeladen…</string>
-    <string name="update_ready_body">bitchord %1$s ist bereit zur Installation.</string>
-    <string name="update_failed_body">bitchord %1$s konnte nicht heruntergeladen werden.</string>
+    <string name="update_available_body">Antara %1$s steht zum Download bereit.</string>
+    <string name="update_downloading_body">Antara %1$s wird heruntergeladen…</string>
+    <string name="update_ready_body">Antara %1$s ist bereit zur Installation.</string>
+    <string name="update_failed_body">Antara %1$s konnte nicht heruntergeladen werden.</string>
     <string name="download_now">Jetzt herunterladen</string>
     <string name="install_now">Jetzt installieren</string>
     <string name="later">Später</string>
@@ -139,7 +139,7 @@
     <string name="widget_previous">Zurück</string>
     <string name="widget_artwork">Albumcover</string>
     <string name="widget_nothing_played">Noch nichts wiedergegeben</string>
-    <string name="widget_open_bitchord">Antara öffnen</string>
+    <string name="widget_open_antara">Antara öffnen</string>
     <string name="widget_preview_title">Songtitel</string>
     <string name="widget_preview_artist">Künstler</string>
     <string name="widget_pill_label">Wird wiedergegeben 4×1</string>
@@ -365,7 +365,7 @@
     <string name="downloads_finished">Downloads · fertig</string>
     <string name="downloading_progress">Wird heruntergeladen · %1$d%%</string>
     <string name="starting">Wird gestartet</string>
-    <string name="saved_to_bitchord_folder">In Music/Antara gespeichert</string>
+    <string name="saved_to_antara_folder">In Music/Antara gespeichert</string>
     <string name="nothing_downloading">Nichts wird heruntergeladen</string>
     <string name="nothing_to_explore">Gerade nichts zu entdecken</string>
     <string name="no_youtube_music_results">Keine Ergebnisse von YouTube Music</string>
@@ -742,7 +742,7 @@
     </plurals>
     <string name="no_local_albums">Hier gehört noch nichts zu einem Album oder einer Playlist. Lade ein vollständiges Album oder eine Playlist herunter, dann erscheint es hier.</string>
     <string name="play_your_replay">Dein Replay abspielen</string>
-    <string name="counted_on_device_with_bitchord">Auf diesem Gerät mit Antara gezählt</string>
+    <string name="counted_on_device_with_antara">Auf diesem Gerät mit Antara gezählt</string>
     <string name="this_month">Dieser Monat</string>
     <string name="this_year">Dieses Jahr</string>
     <string name="all_time">Gesamt</string>
@@ -1774,4 +1774,13 @@
     <string name="connect_footer">Funktioniert im selben WLAN- oder Ethernet-Netzwerk, über den Hotspot dieses Telefons und per USB-Tethering. Ein gekoppelter PC verbindet sich von selbst wieder, auch nach einem Neustart oder einem Wechsel der IP-Adresse.</string>
     <string name="connect_download_pc">Antara für PC herunterladen</string>
     <string name="connect_download_pc_subtitle">Die Desktop-App, kostenlos auf GitHub</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_developed_by">Entwickelt von %1$s</string>
+    <string name="about_source_code">Quellcode</string>
+    <string name="about_developer">Entwickler</string>
+    <string name="about_whats_new">Neuigkeiten</string>
+    <string name="about_licences">Lizenzen</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nEnthält Code © 2026 Kushagra Singh und die BitChord-Mitwirkenden.\n\nFreie Software unter der GNU General Public License v3, ohne Gewährleistung. Du darfst sie unter dieser Lizenz weitergeben und verändern. Der Quellcode und die vollständigen Hinweise sind auf GitHub.</string>
+    <string name="auto_update">Automatische Updates</string>
+    <string name="auto_update_subtitle">Installiert neue Versionen, wenn Antara nicht verwendet wird. Wenn aus, fragt Antara dich vorher.</string>
 </resources>

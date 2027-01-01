@@ -107,10 +107,10 @@
     <string name="dolby_atmos_open_failed">เปิดการตั้งค่า Dolby Atmos ไม่ได้</string>
     <string name="update_available">มีอัปเดต: v%1$s</string>
     <string name="software_update">การอัปเดตซอฟต์แวร์</string>
-    <string name="update_available_body">bitchord %1$s พร้อมให้ดาวน์โหลดแล้ว</string>
-    <string name="update_downloading_body">กำลังดาวน์โหลด bitchord %1$s…</string>
-    <string name="update_ready_body">bitchord %1$s พร้อมติดตั้งแล้ว</string>
-    <string name="update_failed_body">ดาวน์โหลด bitchord %1$s ไม่สำเร็จ</string>
+    <string name="update_available_body">Antara %1$s พร้อมให้ดาวน์โหลดแล้ว</string>
+    <string name="update_downloading_body">กำลังดาวน์โหลด Antara %1$s…</string>
+    <string name="update_ready_body">Antara %1$s พร้อมติดตั้งแล้ว</string>
+    <string name="update_failed_body">ดาวน์โหลด Antara %1$s ไม่สำเร็จ</string>
     <string name="download_now">ดาวน์โหลดตอนนี้</string>
     <string name="install_now">ติดตั้งตอนนี้</string>
     <string name="later">ภายหลัง</string>
@@ -142,7 +142,7 @@
     <string name="widget_previous">ก่อนหน้า</string>
     <string name="widget_artwork">ปกอัลบั้ม</string>
     <string name="widget_nothing_played">ยังไม่มีการเล่นเพลง</string>
-    <string name="widget_open_bitchord">เปิด Antara</string>
+    <string name="widget_open_antara">เปิด Antara</string>
     <string name="widget_preview_title">ชื่อเพลง</string>
     <string name="widget_preview_artist">ศิลปิน</string>
     <string name="widget_pill_label">กำลังเล่น 4×1</string>
@@ -388,7 +388,7 @@
     <string name="starting">กำลังเริ่ม</string>
     <string name="start_radio">เริ่มวิทยุ</string>
     <string name="radio_started">เริ่มวิทยุ %1$s แล้ว</string>
-    <string name="saved_to_bitchord_folder">บันทึกลง Music/Antara แล้ว</string>
+    <string name="saved_to_antara_folder">บันทึกลง Music/Antara แล้ว</string>
     <string name="nothing_downloading">ไม่มีการดาวน์โหลด</string>
     <string name="nothing_to_explore">ยังไม่มีอะไรให้สำรวจตอนนี้</string>
     <string name="no_youtube_music_results">ไม่มีผลลัพธ์จาก YouTube Music</string>
@@ -753,7 +753,7 @@
     </plurals>
     <string name="no_local_albums">ยังไม่มีอะไรที่นี่เป็นของอัลบั้มหรือเพลย์ลิสต์ ดาวน์โหลดอัลบั้มหรือเพลย์ลิสต์ทั้งชุดแล้วจะปรากฏที่นี่</string>
     <string name="play_your_replay">เล่น Replay ของคุณ</string>
-    <string name="counted_on_device_with_bitchord">นับบนอุปกรณ์นี้ด้วย Antara</string>
+    <string name="counted_on_device_with_antara">นับบนอุปกรณ์นี้ด้วย Antara</string>
     <string name="this_month">เดือนนี้</string>
     <string name="this_year">ปีนี้</string>
     <string name="all_time">ตลอดเวลา</string>
@@ -1751,4 +1751,13 @@
     <string name="connect_footer">ใช้งานได้บนเครือข่าย Wi-Fi หรือ Ethernet เดียวกัน บนฮอตสปอตของโทรศัพท์เครื่องนี้ และผ่านการแชร์อินเทอร์เน็ตทาง USB PC ที่จับคู่แล้วจะเชื่อมต่อใหม่เอง แม้หลังรีสตาร์ตหรือเปลี่ยนที่อยู่ IP</string>
     <string name="connect_download_pc">ดาวน์โหลด Antara สำหรับ PC</string>
     <string name="connect_download_pc_subtitle">แอปเดสก์ท็อป ฟรีบน GitHub</string>
+    <string name="about_version">เวอร์ชัน %1$s</string>
+    <string name="about_developed_by">พัฒนาโดย %1$s</string>
+    <string name="about_source_code">ซอร์สโค้ด</string>
+    <string name="about_developer">นักพัฒนา</string>
+    <string name="about_whats_new">มีอะไรใหม่</string>
+    <string name="about_licences">สัญญาอนุญาต</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nมีโค้ด © 2026 Kushagra Singh และผู้ร่วมพัฒนา BitChord\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU General Public License v3 โดยไม่มีการรับประกัน คุณสามารถแบ่งปันและแก้ไขได้ภายใต้สัญญาอนุญาตนี้ ซอร์สโค้ดและประกาศฉบับเต็มอยู่บน GitHub</string>
+    <string name="auto_update">อัปเดตอัตโนมัติ</string>
+    <string name="auto_update_subtitle">ติดตั้งเวอร์ชันใหม่เมื่อไม่ได้ใช้ Antara หากปิดอยู่ Antara จะถามคุณก่อน</string>
 </resources>

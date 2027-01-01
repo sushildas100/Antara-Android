@@ -110,10 +110,10 @@
     <string name="dolby_atmos_open_failed">Não foi possível abrir as configurações do Dolby Atmos</string>
     <string name="update_available">Atualização disponível: v%1$s</string>
     <string name="software_update">Atualização de software</string>
-    <string name="update_available_body">O bitchord %1$s está disponível para download.</string>
-    <string name="update_downloading_body">Baixando bitchord %1$s…</string>
-    <string name="update_ready_body">bitchord %1$s está pronto para instalar.</string>
-    <string name="update_failed_body">Não foi possível baixar o bitchord %1$s.</string>
+    <string name="update_available_body">O Antara %1$s está disponível para download.</string>
+    <string name="update_downloading_body">Baixando Antara %1$s…</string>
+    <string name="update_ready_body">Antara %1$s está pronto para instalar.</string>
+    <string name="update_failed_body">Não foi possível baixar o Antara %1$s.</string>
     <string name="download_now">Baixar agora</string>
     <string name="install_now">Instalar agora</string>
     <string name="later">Mais tarde</string>
@@ -141,7 +141,7 @@
     <string name="widget_previous">Anterior</string>
     <string name="widget_artwork">Capa do álbum</string>
     <string name="widget_nothing_played">Nada foi tocado ainda</string>
-    <string name="widget_open_bitchord">Abrir Antara</string>
+    <string name="widget_open_antara">Abrir Antara</string>
     <string name="widget_preview_title">Título da música</string>
     <string name="widget_preview_artist">Artista</string>
     <string name="widget_pill_label">Tocando agora 4×1</string>
@@ -367,7 +367,7 @@
     <string name="downloads_finished">Downloads · concluídos</string>
     <string name="downloading_progress">Baixando · %1$d%%</string>
     <string name="starting">Iniciando</string>
-    <string name="saved_to_bitchord_folder">Salvo em Música/Antara</string>
+    <string name="saved_to_antara_folder">Salvo em Música/Antara</string>
     <string name="nothing_downloading">Nenhum download em andamento</string>
     <string name="nothing_to_explore">Nada para explorar agora</string>
     <string name="no_youtube_music_results">Sem resultados do YouTube Music</string>
@@ -691,7 +691,7 @@
     <string name="no_listening_history">sem histórico</string>
     <string name="no_local_albums">Nenhum álbum ou playlist ainda. Baixe um álbum e ele aparecerá aqui.</string>
     <string name="play_your_replay">Tocar seu Replay</string>
-    <string name="counted_on_device_with_bitchord">Contabilizado neste dispositivo com Antara</string>
+    <string name="counted_on_device_with_antara">Contabilizado neste dispositivo com Antara</string>
     <string name="this_month">Este mês</string>
     <string name="this_year">Este ano</string>
     <string name="all_time">Todo o tempo</string>
@@ -1784,4 +1784,13 @@
     <string name="connect_footer">Funciona na mesma rede Wi-Fi ou Ethernet, no hotspot deste celular e por ancoragem USB. Um PC pareado se reconecta sozinho, mesmo após reiniciar ou mudar de endereço IP.</string>
     <string name="connect_download_pc">Baixar o Antara para PC</string>
     <string name="connect_download_pc_subtitle">O app para computador, grátis no GitHub</string>
+    <string name="about_version">Versão %1$s</string>
+    <string name="about_developed_by">Desenvolvido por %1$s</string>
+    <string name="about_source_code">Código-fonte</string>
+    <string name="about_developer">Desenvolvedor</string>
+    <string name="about_whats_new">Novidades</string>
+    <string name="about_licences">Licenças</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nContém código © 2026 Kushagra Singh e os colaboradores do BitChord.\n\nSoftware livre sob a Licença Pública Geral GNU v3, sem garantia. Você pode compartilhá-lo e modificá-lo sob essa licença. O código-fonte e os avisos completos estão no GitHub.</string>
+    <string name="auto_update">Atualizações automáticas</string>
+    <string name="auto_update_subtitle">Instala novas versões quando o Antara não está em uso. Se desativado, o Antara pergunta antes.</string>
 </resources>

@@ -9,6 +9,8 @@
 
 ### Aesthetic YouTube Music Client
 
+Developed by [**Sushil Kumar Das**](https://github.com/sushildas100)
+
 <br/>
 
 [![Latest release](https://img.shields.io/github/v/release/sushildas100/Antara-Android?style=for-the-badge&labelColor=0d1117)](https://github.com/sushildas100/Antara-Android/releases)
@@ -17,18 +19,14 @@
 
 <br/>
 
-[**Download**](#download) · [**Features**](#features) · [**Contributing**](#contributing) · [**Support**](#support) · [**Disclaimer**](#disclaimer)
+[**Download**](#download) · [**Features**](#features) · [**Contributing**](#contributing) · [**Disclaimer**](#disclaimer)
 
 <br/>
-
-<a href="https://fmhy.net/mobile#youtube-music" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/available/fmhy/cozy.svg" alt="Featured on FMHY" height="55"/></a>
 
 </div>
 
 > [!IMPORTANT]
 > Antara is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
-
-> Derived from [BitChord](https://github.com/TeamBitChord/BitChord) by Kushagra Singh and BitChord contributors, licensed under GNU GPLv3.
 
 ---
 
@@ -117,22 +115,6 @@ We welcome contributions to Antara! Please review our [Contributing Guide](CONTR
 
 <div align="center">
 
-<h1><a id="support"></a>Support</h1>
-
-Antara is free and always will be — if it's earned a spot in your rotation, you can chip in here:
-
-<a href="https://ko-fi.com/kushagrasinghx" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/kofi-singular-alt/cozy.svg" alt="Support me on Ko-fi" height="55"/></a>
-<a href="https://paypal.me/kuxhagrasingh" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/paypal-plural/cozy.svg" alt="Support us on PayPal" height="55"/></a>
-
-<br/>
-<img src="upi_support.jpg" alt="UPI Support" width="250" />
-
-</div>
-
----
-
-<div align="center">
-
 <h1><a id="disclaimer"></a>Disclaimer & Legal Notice</h1>
 
 Antara is an independent, community-driven third-party audio player and client. It is **not** associated with Google LLC, YouTube Music, Deezer, Telegram, or any of their parent companies.
@@ -140,6 +122,7 @@ Antara is an independent, community-driven third-party audio player and client. 
 * **No Media Hosting:** Antara does not host, upload, or store copyrighted music files. It operates strictly as an interface to scan local device storage or stream media directly from public, public-facing, or user-authenticated APIs.
 * **Fair Use & API Usage:** This software is created solely for personal research, educational, and fair-use purposes. The user is entirely responsible for ensuring their usage aligns with their local copyright laws and YouTube Terms of Service.
 * **No Ad-Blocking Guarantee:** While Antara focuses on providing a clean listening environment, it does not guarantee permanent bypasses or modifications to commercial third-party platform conditions.
+* **Licence and credits:** see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 * **Copyleft:** Antara is free software under the GPLv3. The license does not let anyone forbid others from selling or redistributing copies, but any distribution must come with the Corresponding Source under the same license.
 
 </div>

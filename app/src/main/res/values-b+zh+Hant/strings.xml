@@ -103,10 +103,10 @@
     <string name="dolby_atmos_open_failed">無法開啟杜比全景聲設定</string>
     <string name="update_available">有可用更新：v%1$s</string>
     <string name="software_update">軟體更新</string>
-    <string name="update_available_body">bitchord %1$s 現已可供下載。</string>
-    <string name="update_downloading_body">正在下載 bitchord %1$s…</string>
-    <string name="update_ready_body">bitchord %1$s 已準備好安裝。</string>
-    <string name="update_failed_body">無法下載 bitchord %1$s。</string>
+    <string name="update_available_body">Antara %1$s 現已可供下載。</string>
+    <string name="update_downloading_body">正在下載 Antara %1$s…</string>
+    <string name="update_ready_body">Antara %1$s 已準備好安裝。</string>
+    <string name="update_failed_body">無法下載 Antara %1$s。</string>
     <string name="download_now">立即下載</string>
     <string name="install_now">立即安裝</string>
     <string name="later">以後再說</string>
@@ -134,7 +134,7 @@
     <string name="widget_previous">上一首</string>
     <string name="widget_artwork">專輯封面</string>
     <string name="widget_nothing_played">尚未播放任何內容</string>
-    <string name="widget_open_bitchord">開啟 Antara</string>
+    <string name="widget_open_antara">開啟 Antara</string>
     <string name="widget_preview_title">歌曲標題</string>
     <string name="widget_preview_artist">藝人</string>
     <string name="widget_pill_label">正在播放 4×1</string>
@@ -358,7 +358,7 @@
     <string name="downloads_finished">下載 · 已完成</string>
     <string name="downloading_progress">正在下載 · %1$d%%</string>
     <string name="starting">正在開始</string>
-    <string name="saved_to_bitchord_folder">已儲存到 Music/Antara</string>
+    <string name="saved_to_antara_folder">已儲存到 Music/Antara</string>
     <string name="nothing_downloading">當前沒有下載任務</string>
     <string name="nothing_to_explore">目前沒有可探索的內容</string>
     <string name="no_youtube_music_results">YouTube Music 沒有搜尋結果</string>
@@ -720,7 +720,7 @@
     </plurals>
     <string name="no_local_albums">這裡還沒有任何屬於專輯或播放列表的內容。下載完整的專輯或播放列表後，它們會顯示在這裡。</string>
     <string name="play_your_replay">播放你的 Replay</string>
-    <string name="counted_on_device_with_bitchord">由 Antara 在此裝置上統計</string>
+    <string name="counted_on_device_with_antara">由 Antara 在此裝置上統計</string>
     <string name="this_month">本月</string>
     <string name="this_year">今年</string>
     <string name="all_time">全部時間</string>
@@ -1714,4 +1714,13 @@
     <string name="disable_artist_video_subtitle">在藝人頁面和首頁精選推薦中顯示靜態照片，而非循環影片</string>
     <string name="keep_screen_on">保持螢幕開啟</string>
     <string name="keep_screen_on_subtitle">開啟「正在播放」時保持螢幕開啟；裝置的螢幕逾時設定不變</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_developed_by">由 %1$s 開發</string>
+    <string name="about_source_code">原始碼</string>
+    <string name="about_developer">開發者</string>
+    <string name="about_whats_new">新功能</string>
+    <string name="about_licences">授權條款</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n包含 © 2026 Kushagra Singh 及 BitChord 貢獻者的程式碼。\n\n本軟體是採用 GNU 通用公共授權條款第 3 版的自由軟體，不提供任何擔保。你可以依該授權條款分享和修改。原始碼和完整聲明請見 GitHub。</string>
+    <string name="auto_update">自動更新</string>
+    <string name="auto_update_subtitle">在未使用 Antara 時安裝新版本。關閉後，Antara 會先詢問你。</string>
 </resources>

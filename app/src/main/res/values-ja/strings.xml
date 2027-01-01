@@ -103,10 +103,10 @@
     <string name="dolby_atmos_open_failed">Dolby Atmosの設定を開けませんでした</string>
     <string name="update_available">アップデートが利用可能です：v%1$s</string>
     <string name="software_update">ソフトウェアアップデート</string>
-    <string name="update_available_body">bitchord %1$s がダウンロード可能です。</string>
-    <string name="update_downloading_body">bitchord %1$s をダウンロード中…</string>
-    <string name="update_ready_body">bitchord %1$s のインストール準備ができました。</string>
-    <string name="update_failed_body">bitchord %1$s をダウンロードできませんでした。</string>
+    <string name="update_available_body">Antara %1$s がダウンロード可能です。</string>
+    <string name="update_downloading_body">Antara %1$s をダウンロード中…</string>
+    <string name="update_ready_body">Antara %1$s のインストール準備ができました。</string>
+    <string name="update_failed_body">Antara %1$s をダウンロードできませんでした。</string>
     <string name="download_now">今すぐダウンロード</string>
     <string name="install_now">今すぐインストール</string>
     <string name="later">後で</string>
@@ -134,7 +134,7 @@
     <string name="widget_previous">前へ</string>
     <string name="widget_artwork">アルバムアート</string>
     <string name="widget_nothing_played">まだ何も再生されていません</string>
-    <string name="widget_open_bitchord">Antaraを開く</string>
+    <string name="widget_open_antara">Antaraを開く</string>
     <string name="widget_preview_title">曲名</string>
     <string name="widget_preview_artist">アーティスト</string>
     <string name="widget_pill_label">再生中 4×1</string>
@@ -360,7 +360,7 @@
     <string name="downloads_finished">ダウンロード · 完了</string>
     <string name="downloading_progress">ダウンロード中 · %1$d%%</string>
     <string name="starting">開始しています</string>
-    <string name="saved_to_bitchord_folder">Music/Antaraに保存済み</string>
+    <string name="saved_to_antara_folder">Music/Antaraに保存済み</string>
     <string name="nothing_downloading">ダウンロード中の項目はありません</string>
     <string name="nothing_to_explore">現在探索できるものはありません</string>
     <string name="no_youtube_music_results">YouTube Musicからの結果はありません</string>
@@ -722,7 +722,7 @@
     </plurals>
     <string name="no_local_albums">ここにはまだアルバムやプレイリストに属するものがありません。完全なアルバムやプレイリストをダウンロードするとここに表示されます。</string>
     <string name="play_your_replay">あなたのReplayを再生</string>
-    <string name="counted_on_device_with_bitchord">Antaraでこのデバイス内で集計</string>
+    <string name="counted_on_device_with_antara">Antaraでこのデバイス内で集計</string>
     <string name="this_month">今月</string>
     <string name="this_year">今年</string>
     <string name="all_time">すべての期間</string>
@@ -1746,4 +1746,13 @@
     <string name="connect_footer">同じWi-FiまたはEthernetネットワーク、このスマートフォンのテザリング、USBテザリングで利用できます。ペア設定したPCは、再起動やIPアドレスの変更後も自動で再接続します。</string>
     <string name="connect_download_pc">PC版Antaraをダウンロード</string>
     <string name="connect_download_pc_subtitle">デスクトップアプリ（GitHubで無料）</string>
+    <string name="about_version">バージョン %1$s</string>
+    <string name="about_developed_by">開発者：%1$s</string>
+    <string name="about_source_code">ソースコード</string>
+    <string name="about_developer">開発者</string>
+    <string name="about_whats_new">新機能</string>
+    <string name="about_licences">ライセンス</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n© 2026 Kushagra Singh および BitChord コントリビューターのコードを含みます。\n\nGNU General Public License v3 に基づくフリーソフトウェアです。保証はありません。このライセンスの下で共有および変更できます。ソースコードと完全な表示は GitHub にあります。</string>
+    <string name="auto_update">自動アップデート</string>
+    <string name="auto_update_subtitle">Antara を使っていないときに新しいバージョンをインストールします。オフの場合は、先に確認します。</string>
 </resources>

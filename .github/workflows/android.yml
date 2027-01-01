@@ -23,12 +23,6 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Cache CI fallback signing keystore
-      uses: actions/cache@v4
-      with:
-        path: ~/.android/antara-ci-release.jks
-        key: antara-ci-release-keystore-v1
-
     - name: Setup Secrets (Keystore & local.properties)
       env:
         KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -41,33 +35,15 @@ jobs:
         echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
         echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties
 
-        if [ -n "$KEYSTORE_BASE64" ]; then
-          echo "$KEYSTORE_BASE64" | base64 -d > antara-release.jks
-          {
-            echo "storeFile=antara-release.jks"
-            echo "storePassword=$KEYSTORE_PASSWORD"
-            echo "keyAlias=$KEY_ALIAS"
-            echo "keyPassword=$KEY_PASSWORD"
-          } > keystore.properties
-        else
-          mkdir -p ~/.android
-          if [ ! -f ~/.android/antara-ci-release.jks ]; then
-            keytool -genkeypair -v \
-              -keystore ~/.android/antara-ci-release.jks \
-              -alias antara \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass antara-ci-keystore \
-              -keypass antara-ci-keystore \
-              -dname "CN=Antara,O=Antara,C=IN"
-          fi
-          cp ~/.android/antara-ci-release.jks antara-release.jks
-          {
-            echo "storeFile=antara-release.jks"
-            echo "storePassword=antara-ci-keystore"
-            echo "keyAlias=antara"
-            echo "keyPassword=antara-ci-keystore"
-          } > keystore.properties
-        fi
+        # Every release must carry the same key, or nobody can update over it.
+        [ -n "$KEYSTORE_BASE64" ] || { echo "::error::The KEYSTORE_BASE64 secret is missing"; exit 1; }
+        echo "$KEYSTORE_BASE64" | base64 -d > antara-release.jks
+        {
+          echo "storeFile=antara-release.jks"
+          echo "storePassword=$KEYSTORE_PASSWORD"
+          echo "keyAlias=$KEY_ALIAS"
+          echo "keyPassword=$KEY_PASSWORD"
+        } > keystore.properties
 
     - name: Compute release version
       run: |
@@ -78,6 +54,10 @@ jobs:
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
+
+    # Installed apps update themselves, so nothing that fails a test may ship.
+    - name: Tests
+      run: ./gradlew testDevDebugUnitTest
 
     - name: Build Signed Prod Release APKs
       run: ./gradlew assembleProdRelease
@@ -137,16 +117,24 @@ jobs:
         path: release-apks/AntaraTV-v*.apk
         if-no-files-found: error
 
+    # The app shows this text in its update prompt: RELEASE_NOTES.md, then which
+    # file to pick for anyone downloading by hand.
+    - name: Write the release text
+      run: |
+        V="$ANTARA_VERSION_NAME"
+        {
+          cat RELEASE_NOTES.md
+          echo
+          echo "**Which file?** Phone: \`Antara-v${V}_arm64-v8a.apk\` (most phones) or \`Antara-v${V}.apk\` (any). Android TV: \`AntaraTV-v${V}.apk\`. Wear OS: \`AntaraWear-v${V}.apk\`."
+        } > release-body.md
+
+    # Started by hand on another branch, this is a signed test build only.
     - name: Publish GitHub Release
+      if: github.ref == 'refs/heads/main'
       uses: softprops/action-gh-release@v2
       with:
         tag_name: v${{ env.ANTARA_VERSION_NAME }}
         name: Antara v${{ env.ANTARA_VERSION_NAME }}
-        body: |
-          Automated Antara Android release for commit ${{ github.sha }}.
-
-          **Phone:** Download `Antara-v${{ env.ANTARA_VERSION_NAME }}_arm64-v8a.apk` (most modern phones) or `Antara-v${{ env.ANTARA_VERSION_NAME }}.apk` (universal).
-          **Android TV:** Download `AntaraTV-v${{ env.ANTARA_VERSION_NAME }}.apk`.
-          **Wear OS:** Download `AntaraWear-v${{ env.ANTARA_VERSION_NAME }}.apk`.
+        body_path: release-body.md
         files: release-apks/*.apk
         make_latest: true

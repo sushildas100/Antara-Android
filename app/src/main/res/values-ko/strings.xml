@@ -180,7 +180,7 @@
     <string name="widget_previous">이전</string>
     <string name="widget_artwork">앨범 아트</string>
     <string name="widget_nothing_played">아직 재생 안 함</string>
-    <string name="widget_open_bitchord">Antara 열기</string>
+    <string name="widget_open_antara">Antara 열기</string>
     <string name="widget_preview_title">곡 제목</string>
     <string name="widget_preview_artist">아티스트</string>
     <string name="widget_pill_label">지금 재생 4×1</string>
@@ -561,7 +561,7 @@
     <string name="start_radio">라디오 시작</string>
     <string name="shared_link">공유 링크</string>
     <string name="radio_started">%1$s 라디오 시작함</string>
-    <string name="saved_to_bitchord_folder">Music/Antara에 저장 완료</string>
+    <string name="saved_to_antara_folder">Music/Antara에 저장 완료</string>
     <string name="nothing_downloading">다운로드 중인 항목 없음</string>
     <string name="nothing_to_explore">지금은 탐색할 항목 없음</string>
     <string name="no_youtube_music_results">YouTube Music 내 결과 없음</string>
@@ -966,7 +966,7 @@
     </plurals>
     <string name="no_local_albums">여기에 앨범이나 재생목록으로 표시할 항목이 없습니다. 앨범이나 재생목록 전체를 다운로드하면 여기에 나타납니다.</string>
     <string name="play_your_replay">내 Replay 재생</string>
-    <string name="counted_on_device_with_bitchord">Antara가 이 기기에서 집계</string>
+    <string name="counted_on_device_with_antara">Antara가 이 기기에서 집계</string>
     <string name="this_month">이번 달</string>
     <string name="replay_this_week">이번 주</string>
     <string name="this_year">올해</string>
@@ -1282,7 +1282,7 @@
     <string name="onboarding_sign_in_google">Google로 로그인</string>
     <string name="onboarding_skip_sign_in">로그인 건너뛰기</string>
     <string name="onboarding_back">뒤로</string>
-    <!-- Settings: BitChord for Wear OS -->
+    <!-- Settings: Antara for Wear OS -->
     <string name="wear_os_section">Wear OS용 Antara</string>
     <string name="wear_os_page_title">Wear OS</string>
     <string name="wear_os_your_watches">내 워치</string>
@@ -1621,4 +1621,13 @@
     <string name="connect_footer">같은 Wi-Fi 또는 이더넷 네트워크, 이 휴대전화의 핫스팟, USB 테더링에서 작동합니다. 페어링한 PC는 다시 시작하거나 IP 주소가 바뀌어도 자동으로 다시 연결됩니다.</string>
     <string name="connect_download_pc">PC용 Antara 다운로드</string>
     <string name="connect_download_pc_subtitle">데스크톱 앱, GitHub에서 무료</string>
+    <string name="about_version">버전 %1$s</string>
+    <string name="about_developed_by">개발: %1$s</string>
+    <string name="about_source_code">소스 코드</string>
+    <string name="about_developer">개발자</string>
+    <string name="about_whats_new">새로운 기능</string>
+    <string name="about_licences">라이선스</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n© 2026 Kushagra Singh 및 BitChord 기여자의 코드를 포함합니다.\n\nGNU General Public License v3에 따른 자유 소프트웨어이며 보증은 제공되지 않습니다. 이 라이선스에 따라 공유하고 수정할 수 있습니다. 소스 코드와 전체 고지는 GitHub에 있습니다.</string>
+    <string name="auto_update">자동 업데이트</string>
+    <string name="auto_update_subtitle">Antara를 사용하지 않을 때 새 버전을 설치합니다. 끄면 Antara가 먼저 물어봅니다.</string>
 </resources>
