@@ -1623,7 +1623,6 @@
     <string name="connect_download_pc_subtitle">데스크톱 앱, GitHub에서 무료</string>
     <string name="about_version">버전 %1$s</string>
     <string name="about_developed_by">개발: %1$s</string>
-    <string name="about_source_code">소스 코드</string>
     <string name="about_developer">개발자</string>
     <string name="about_whats_new">새로운 기능</string>
     <string name="about_licences">라이선스</string>

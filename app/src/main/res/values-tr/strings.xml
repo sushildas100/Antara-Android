@@ -1733,7 +1733,6 @@
     <string name="connect_download_pc_subtitle">Masaüstü uygulaması, GitHub\'da ücretsiz</string>
     <string name="about_version">Sürüm %1$s</string>
     <string name="about_developed_by">Geliştiren: %1$s</string>
-    <string name="about_source_code">Kaynak kodu</string>
     <string name="about_developer">Geliştirici</string>
     <string name="about_whats_new">Yenilikler</string>
     <string name="about_licences">Lisanslar</string>

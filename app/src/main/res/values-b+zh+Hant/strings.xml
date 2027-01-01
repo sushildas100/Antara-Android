@@ -1716,7 +1716,6 @@
     <string name="keep_screen_on_subtitle">開啟「正在播放」時保持螢幕開啟；裝置的螢幕逾時設定不變</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_developed_by">由 %1$s 開發</string>
-    <string name="about_source_code">原始碼</string>
     <string name="about_developer">開發者</string>
     <string name="about_whats_new">新功能</string>
     <string name="about_licences">授權條款</string>

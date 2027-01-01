@@ -1545,7 +1545,6 @@
     <string name="connect_download_pc_subtitle">برنامهٔ دسکتاپ، رایگان در GitHub</string>
     <string name="about_version">نسخهٔ %1$s</string>
     <string name="about_developed_by">توسعه‌یافته توسط %1$s</string>
-    <string name="about_source_code">کد منبع</string>
     <string name="about_developer">توسعه‌دهنده</string>
     <string name="about_whats_new">تازه‌ها</string>
     <string name="about_licences">مجوزها</string>

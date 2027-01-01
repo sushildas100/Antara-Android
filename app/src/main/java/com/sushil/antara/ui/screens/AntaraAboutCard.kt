@@ -30,9 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,18 +49,22 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sushil.antara.R
 import com.sushil.antara.data.settings.AppSettings
+import com.sushil.antara.ui.components.FESTIVE_TILE_RISE
+import com.sushil.antara.ui.components.FestiveTileArt
+import com.sushil.antara.ui.components.rememberOccasion
 import com.sushil.antara.ui.theme.AntaraGradient
 
 private const val DEVELOPER_NAME = "Sushil Kumar Das"
 private const val DEVELOPER_URL = "https://github.com/sushildas100"
-private const val SOURCE_URL = "https://github.com/sushildas100/Antara-Android"
-private const val NOTICE_URL = "$SOURCE_URL/blob/main/NOTICE.md"
-private const val RELEASES_URL = "$SOURCE_URL/releases"
+private const val PROJECT_URL = "https://github.com/sushildas100/Antara-Android"
+private const val NOTICE_URL = "$PROJECT_URL/blob/main/NOTICE.md"
+private const val RELEASES_URL = "$PROJECT_URL/releases"
+
+/** The side of the logo's tile. */
+private val LOGO_TILE = 84.dp
 
 /**
- * Settings' colophon: whose app this is, which version, and where it comes from.
- *
- * The licence and its authors' notices are one tap away, under "Licences".
+ * Settings' colophon: whose app this is, and which version.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -70,7 +72,6 @@ internal fun AntaraAboutCard(version: String, modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val drift = gradientDrift(running = !reduceAnimation)
-    var showLicences by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(28.dp)
 
     Column(
@@ -84,30 +85,36 @@ internal fun AntaraAboutCard(version: String, modifier: Modifier = Modifier) {
             .border(1.dp, Brush.linearGradient(AntaraGradient.map { it.copy(alpha = 0.45f) }), shape)
             .padding(horizontal = 20.dp, vertical = 26.dp),
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(84.dp)
-                .clip(RoundedCornerShape(24.dp))
-                // Read in the draw phase, so the drift never recomposes the card.
-                .drawBehind {
-                    val shift = drift.value * size.width
-                    drawRect(
-                        Brush.linearGradient(
-                            colors = AntaraGradient,
-                            start = Offset(-shift, 0f),
-                            end = Offset(size.width * 1.4f - shift, size.height),
-                            tileMode = TileMode.Mirror,
-                        ),
-                    )
-                },
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_logo),
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(width = 58.dp, height = 38.dp),
-            )
+        // Dressed up on the days that call for it, as Home's mark is.
+        val occasion = rememberOccasion()
+        if (occasion != null) Spacer(Modifier.height(LOGO_TILE * FESTIVE_TILE_RISE - 8.dp))
+        Box {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(LOGO_TILE)
+                    .clip(RoundedCornerShape(24.dp))
+                    // Read in the draw phase, so the drift never recomposes the card.
+                    .drawBehind {
+                        val shift = drift.value * size.width
+                        drawRect(
+                            Brush.linearGradient(
+                                colors = AntaraGradient,
+                                start = Offset(-shift, 0f),
+                                end = Offset(size.width * 1.4f - shift, size.height),
+                                tileMode = TileMode.Mirror,
+                            ),
+                        )
+                    },
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_logo),
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(width = 58.dp, height = 38.dp),
+                )
+            }
+            if (occasion != null) FestiveTileArt(occasion, LOGO_TILE, Modifier.matchParentSize())
         }
         Spacer(Modifier.height(14.dp))
         Text(
@@ -134,27 +141,28 @@ internal fun AntaraAboutCard(version: String, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             AboutLink(stringResource(R.string.about_whats_new)) { uriHandler.openUri(RELEASES_URL) }
-            AboutLink(stringResource(R.string.about_source_code)) { uriHandler.openUri(SOURCE_URL) }
             AboutLink(stringResource(R.string.about_developer)) { uriHandler.openUri(DEVELOPER_URL) }
-            AboutLink(stringResource(R.string.about_licences)) { showLicences = true }
         }
     }
+}
 
-    if (showLicences) {
-        AlertDialog(
-            onDismissRequest = { showLicences = false },
-            title = { Text(stringResource(R.string.about_licences)) },
-            text = { Text(stringResource(R.string.about_licences_body)) },
-            confirmButton = {
-                TextButton(onClick = { uriHandler.openUri(NOTICE_URL) }) {
-                    Text(stringResource(R.string.about_source_code))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showLicences = false }) { Text(stringResource(R.string.close)) }
-            },
-        )
-    }
+/** The licence and the original authors' notices, opened from Settings' Miscellaneous. */
+@Composable
+internal fun LicencesDialog(onDismiss: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.about_licences)) },
+        text = { Text(stringResource(R.string.about_licences_body)) },
+        confirmButton = {
+            TextButton(onClick = { uriHandler.openUri(NOTICE_URL) }) {
+                Text(stringResource(R.string.about_licences))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) }
+        },
+    )
 }
 
 @Composable

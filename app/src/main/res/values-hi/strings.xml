@@ -1776,7 +1776,6 @@
     <string name="connect_download_pc_subtitle">डेस्कटॉप ऐप, GitHub पर मुफ़्त</string>
     <string name="about_version">संस्करण %1$s</string>
     <string name="about_developed_by">%1$s द्वारा विकसित</string>
-    <string name="about_source_code">सोर्स कोड</string>
     <string name="about_developer">डेवलपर</string>
     <string name="about_whats_new">नया क्या है</string>
     <string name="about_licences">लाइसेंस</string>

@@ -1753,7 +1753,6 @@
     <string name="connect_download_pc_subtitle">แอปเดสก์ท็อป ฟรีบน GitHub</string>
     <string name="about_version">เวอร์ชัน %1$s</string>
     <string name="about_developed_by">พัฒนาโดย %1$s</string>
-    <string name="about_source_code">ซอร์สโค้ด</string>
     <string name="about_developer">นักพัฒนา</string>
     <string name="about_whats_new">มีอะไรใหม่</string>
     <string name="about_licences">สัญญาอนุญาต</string>

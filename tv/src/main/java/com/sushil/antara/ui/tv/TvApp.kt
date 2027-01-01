@@ -57,6 +57,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.media3.session.MediaController
+import com.sushil.antara.ui.components.FESTIVE_TILE_RISE
+import com.sushil.antara.ui.components.FestiveArt
+import com.sushil.antara.ui.components.FestiveTileArt
+import com.sushil.antara.ui.components.rememberOccasion
 import com.sushil.antara.R
 import com.sushil.antara.data.model.BrowseType
 import com.sushil.antara.data.settings.TvSettings
@@ -558,16 +562,24 @@ private fun TvTopBar(
             .fillMaxWidth()
             .padding(top = 18.dp, start = 38.dp, end = 38.dp),
     ) {
-        // The mark only, as the phone's Home heading shows it.
-        Icon(
-            painter = painterResource(R.drawable.ic_logo),
-            contentDescription = "Antara",
-            tint = TvGlass.TextPrimary,
+        // The mark only, as the phone's Home heading shows it, and dressed up
+        // for the same days: a little larger then, for the art to be made out.
+        val occasion = rememberOccasion()
+        val markHeight = if (occasion != null) 28.dp else 21.dp
+        Box(
             modifier = Modifier
                 .align(Alignment.CenterStart)
-                .height(21.dp)
+                .height(markHeight)
                 .aspectRatio(730f / 484f),
-        )
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_logo),
+                contentDescription = "Antara",
+                tint = TvGlass.TextPrimary,
+                modifier = Modifier.fillMaxSize(),
+            )
+            if (occasion != null) FestiveArt(occasion, markHeight)
+        }
         TvAvatarButton(
             imageUrl = if (signedIn) avatarUrl else null,
             onClick = onOpenAccount,
@@ -657,20 +669,29 @@ private fun TvAvatarButton(
 /** The Antara mark, for the few places that show the app itself. */
 @Composable
 fun TvAppMark(modifier: Modifier = Modifier, size: androidx.compose.ui.unit.Dp = 96.dp) {
-    Box(
-        modifier = modifier
-            .size(size)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(size * 0.225f))
-            .background(
-                Brush.linearGradient(listOf(Color(0xFFFF9F1C), Color(0xFFFF2D78), Color(0xFF7B2FF7))),
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_logo),
-            contentDescription = "Antara",
-            tint = Color.White,
-            modifier = Modifier.size(size * 0.52f),
-        )
+    val occasion = rememberOccasion()
+    // Dressed up, the tile shrinks to leave the art room above it, so the
+    // layouts around this keep the size they asked for.
+    val tile = if (occasion != null) size / (1f + FESTIVE_TILE_RISE) else size
+    Box(modifier = modifier.size(size), contentAlignment = Alignment.BottomCenter) {
+        Box(Modifier.size(tile)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(tile * 0.225f))
+                    .background(
+                        Brush.linearGradient(listOf(Color(0xFFFF9F1C), Color(0xFFFF2D78), Color(0xFF7B2FF7))),
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_logo),
+                    contentDescription = "Antara",
+                    tint = Color.White,
+                    modifier = Modifier.size(tile * 0.52f),
+                )
+            }
+            if (occasion != null) FestiveTileArt(occasion, tile, Modifier.matchParentSize())
+        }
     }
 }
