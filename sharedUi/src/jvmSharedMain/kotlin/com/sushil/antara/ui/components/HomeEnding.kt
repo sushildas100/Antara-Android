@@ -17,13 +17,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -102,8 +102,8 @@ internal fun HomeEnding(isPlaying: Boolean, modifier: Modifier = Modifier) {
                     val ink = if (dark) Color.White else Color(0xFF1B1030)
                     // Mixed into the page rather than see-through: the letters
                     // are set close enough to touch, and would show double there.
-                    val inkTop = lerp(page, ink, if (dark) 0.30f else 0.26f)
-                    val inkBottom = lerp(page, ink, if (dark) 0.13f else 0.12f)
+                    val inkTop = ink.copy(alpha = if (dark) 0.30f else 0.26f).compositeOver(page)
+                    val inkBottom = ink.copy(alpha = if (dark) 0.13f else 0.12f).compositeOver(page)
                     val glow = if (dark) 0.85f else 0.5f
                     onDrawBehind {
                         scale(unit, unit, pivot = Offset.Zero) {
