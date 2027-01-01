@@ -1736,7 +1736,7 @@
     <string name="about_developer">Geliştirici</string>
     <string name="about_whats_new">Yenilikler</string>
     <string name="about_licences">Lisanslar</string>
-    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n© 2026 Kushagra Singh ve BitChord katkıcılarının kodunu içerir.\n\nGNU Genel Kamu Lisansı v3 kapsamında özgür yazılımdır, garanti verilmez. Bu lisans kapsamında paylaşabilir ve değiştirebilirsiniz. Kaynak kodu ve tüm bildirimler GitHub üzerindedir.</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nGNU Genel Kamu Lisansı v3 kapsamında özgür yazılımdır, garanti verilmez. Bu lisans kapsamında paylaşabilir ve değiştirebilirsiniz. Kaynak kodu ve tüm bildirimler GitHub üzerindedir.</string>
     <string name="auto_update">Otomatik güncellemeler</string>
     <string name="auto_update_subtitle">Antara kullanılmadığında yeni sürümleri yükler. Kapalıyken Antara önce size sorar.</string>
 </resources>

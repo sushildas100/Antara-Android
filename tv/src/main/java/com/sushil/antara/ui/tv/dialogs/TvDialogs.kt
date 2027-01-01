@@ -1217,7 +1217,7 @@ fun TvAboutDialog(onDismiss: () -> Unit) {
         }
         Spacer(modifier = Modifier.height(14.dp))
         Text(
-            text = "Free software under the GNU GPL v3, with no warranty. Contains code © 2026 Kushagra Singh, Nithyanantha and the BitChord contributors. Not affiliated with YouTube or Google.",
+            text = "Free software under the GNU GPL v3, with no warranty. Not affiliated with YouTube or Google.",
             style = TvType.Caption,
             color = TvGlass.TextTertiary,
             textAlign = TextAlign.Center,

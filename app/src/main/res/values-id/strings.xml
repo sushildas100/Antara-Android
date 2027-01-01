@@ -1750,7 +1750,7 @@
     <string name="about_developer">Pengembang</string>
     <string name="about_whats_new">Yang baru</string>
     <string name="about_licences">Lisensi</string>
-    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nBerisi kode © 2026 Kushagra Singh dan para kontributor BitChord.\n\nPerangkat lunak bebas di bawah Lisensi Publik Umum GNU v3, tanpa jaminan. Anda boleh membagikan dan mengubahnya di bawah lisensi tersebut. Kode sumber dan pemberitahuan lengkap ada di GitHub.</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nPerangkat lunak bebas di bawah Lisensi Publik Umum GNU v3, tanpa jaminan. Anda boleh membagikan dan mengubahnya di bawah lisensi tersebut. Kode sumber dan pemberitahuan lengkap ada di GitHub.</string>
     <string name="auto_update">Pembaruan otomatis</string>
     <string name="auto_update_subtitle">Memasang versi baru saat Antara tidak digunakan. Jika nonaktif, Antara bertanya dulu.</string>
 </resources>
