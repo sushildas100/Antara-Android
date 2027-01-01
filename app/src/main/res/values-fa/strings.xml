@@ -1550,4 +1550,6 @@
     <string name="about_whats_new">تازه‌ها</string>
     <string name="about_licences">مجوزها</string>
     <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nشامل کد © 2026 Kushagra Singh و مشارکت‌کنندگان BitChord است.\n\nنرم‌افزار آزاد تحت مجوز عمومی همگانی گنو نسخهٔ ۳، بدون ضمانت. می‌توانید آن را طبق همین مجوز به اشتراک بگذارید و تغییر دهید. کد منبع و اطلاعیه‌های کامل در GitHub قرار دارند.</string>
+    <string name="auto_update">به‌روزرسانی خودکار</string>
+    <string name="auto_update_subtitle">نسخه‌های جدید را با Wi-Fi دانلود و وقتی از Antara استفاده نمی‌کنید نصب می‌کند.</string>
 </resources>

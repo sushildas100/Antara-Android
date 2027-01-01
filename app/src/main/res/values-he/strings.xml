@@ -1791,4 +1791,6 @@
     <string name="about_whats_new">מה חדש</string>
     <string name="about_licences">רישיונות</string>
     <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nכולל קוד © 2026 Kushagra Singh ותורמי BitChord.\n\nתוכנה חופשית ברישיון הציבורי הכללי של GNU גרסה 3, ללא אחריות. מותר לשתף ולשנות אותה לפי רישיון זה. קוד המקור וההודעות המלאות נמצאים ב-GitHub.</string>
+    <string name="auto_update">עדכונים אוטומטיים</string>
+    <string name="auto_update_subtitle">מוריד גרסאות חדשות דרך Wi-Fi ומתקין אותן כש-Antara אינה בשימוש.</string>
 </resources>

@@ -240,6 +240,7 @@ fun SettingsScreen(
     val crossfade by AppSettings.crossfadeSeconds.collectAsStateWithLifecycle()
     val smartFade by AppSettings.smartFadeEnabled.collectAsStateWithLifecycle()
     val hapticFeedback by AppSettings.hapticFeedbackEnabled.collectAsStateWithLifecycle()
+    val autoUpdate by AppSettings.autoUpdateEnabled.collectAsStateWithLifecycle()
     val automixModels by AutomixModels.state.collectAsStateWithLifecycle()
     val automixPerformance by AppSettings.automixPerformanceMode.collectAsStateWithLifecycle()
     val automixSameAlbum by AppSettings.automixSameAlbum.collectAsStateWithLifecycle()
@@ -2090,6 +2091,21 @@ fun SettingsScreen(
         // No footer: it only restated the stop-on-close row's own subtitle,
         // which sits four rows above it and says the same thing in fewer words.
         if (shows(SettingsCategory.MISCELLANEOUS)) SearchableSettingsGroup(search, header = stringResource(R.string.miscellaneous)) {
+            val autoUpdateTitle = stringResource(R.string.auto_update)
+            row(autoUpdateTitle, "update", "upgrade", "version", "release", "automatic") {
+                SettingsRow(
+                    icon = SfIcons.Cached,
+                    title = autoUpdateTitle,
+                    subtitle = stringResource(R.string.auto_update_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = autoUpdate,
+                            onCheckedChange = AppSettings::setAutoUpdateEnabled,
+                        )
+                    },
+                    onClick = { AppSettings.setAutoUpdateEnabled(!autoUpdate) },
+                )
+            }
             val playNextOnSwipeTitle = stringResource(R.string.play_next_on_swipe)
             row(playNextOnSwipeTitle, "swipe", "queue") {
                 SettingsRow(

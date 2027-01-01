@@ -1781,4 +1781,6 @@
     <string name="about_whats_new">Neuigkeiten</string>
     <string name="about_licences">Lizenzen</string>
     <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nEnthält Code © 2026 Kushagra Singh und die BitChord-Mitwirkenden.\n\nFreie Software unter der GNU General Public License v3, ohne Gewährleistung. Du darfst sie unter dieser Lizenz weitergeben und verändern. Der Quellcode und die vollständigen Hinweise sind auf GitHub.</string>
+    <string name="auto_update">Automatische Updates</string>
+    <string name="auto_update_subtitle">Lädt neue Versionen über WLAN und installiert sie, wenn Antara nicht verwendet wird.</string>
 </resources>

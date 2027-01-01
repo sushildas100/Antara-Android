@@ -237,6 +237,7 @@ class AntaraApplication : Application(), SingletonImageLoader.Factory, Configura
         // Before anything could run a scheduled backup: its worker reads the
         // account and the schedule this loads.
         com.sushil.antara.data.backup.DriveBackup.init(this)
+        com.sushil.antara.data.AppAutoUpdate.install(this)
         // Initialize LastFM with saved settings if available
         initLastfm()
         // The public "apps open right now" count; see Presence.

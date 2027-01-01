@@ -280,6 +280,31 @@ object AppUpdateChecker {
     }
 
     /**
+     * Downloads the current update for [AppAutoUpdate] and returns the verified
+     * APK, or null if it couldn't be had this time. Joins a download the user
+     * already started, and only stops one it started itself.
+     */
+    suspend fun downloadInBackground(context: Context): File? {
+        val version = _available.value?.version ?: return null
+        fun ready() = (_download.value as? DownloadState.Ready)?.file
+            ?.takeIf { it.name == apkName(version) && it.exists() }
+        ready()?.let { return it }
+        val ours = downloadJob?.isActive != true
+        startDownload(context)
+        try {
+            downloadJob?.join()
+        } catch (e: CancellationException) {
+            if (ours) cancelDownload()
+            throw e
+        }
+        // Nobody asked for this one, so its failure is not the dialog's to show.
+        if (ours && _download.value is DownloadState.Failed) resetDownload()
+        return ready()
+    }
+
+    private fun apkName(version: String) = "antara-$version.apk"
+
+    /**
      * Streams the current update's APK into the app cache, reporting progress
      * through [download]. The bytes land in a `.part` file that is kept if the
      * transfer breaks (dropped connection, app killed): the next attempt asks
@@ -295,8 +320,15 @@ object AppUpdateChecker {
         _download.value = DownloadState.Downloading(0f)
 
         val dir = File(context.cacheDir, CACHE_SUBDIR).apply { mkdirs() }
-        val target = File(dir, "antara-${info.version}.apk")
+        val target = File(dir, apkName(info.version))
         val partial = File(dir, target.name + PARTIAL_SUFFIX)
+        // Already here and intact, from a background download the user hasn't installed yet.
+        if (info.apkSha256 != null && target.exists() &&
+            verifyDownload(info.apkSize, info.apkSha256, target) == null
+        ) {
+            _download.value = DownloadState.Ready(target)
+            return@withContext
+        }
         // Drop anything that isn't this version's partial download.
         dir.listFiles()?.forEach { if (it != partial) it.delete() }
 

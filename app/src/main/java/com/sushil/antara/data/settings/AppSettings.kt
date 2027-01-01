@@ -332,6 +332,9 @@ object AppSettings {
      */
     val hapticFeedbackEnabled = MutableStateFlow(true)
 
+    /** Whether new releases are downloaded and installed by themselves. See AppAutoUpdate. */
+    val autoUpdateEnabled = MutableStateFlow(true)
+
     private val _autoMixArtwork = MutableStateFlow(AutoMixArtworkPreferences())
     val autoMixArtwork = _autoMixArtwork.asStateFlow()
     val sleepTimerFadeOut = MutableStateFlow(true)
@@ -1257,6 +1260,7 @@ object AppSettings {
         smartFadeEnabled.value = prefs.getBoolean(KEY_SMART_FADE, false)
         hapticFeedbackEnabled.value = prefs.getBoolean(KEY_HAPTIC_FEEDBACK, true)
         HapticsSettings.enabled = hapticFeedbackEnabled.value
+        autoUpdateEnabled.value = prefs.getBoolean(KEY_AUTO_UPDATE, true)
         _autoMixArtwork.value = AutoMixArtworkPreferences(
             artTransition = prefs.getBoolean(KEY_AUTOMIX_ART_TRANSITION, false),
             miniPlayerTransition = prefs.getBoolean(KEY_AUTOMIX_MINI_ART_TRANSITION, false),
@@ -1636,6 +1640,11 @@ object AppSettings {
         }
         smartFadeEnabled.value = value
         prefs.edit().putBoolean(KEY_SMART_FADE, value).apply()
+    }
+
+    fun setAutoUpdateEnabled(value: Boolean) {
+        autoUpdateEnabled.value = value
+        prefs.edit().putBoolean(KEY_AUTO_UPDATE, value).apply()
     }
 
     fun setHapticFeedbackEnabled(value: Boolean) {
@@ -2848,6 +2857,7 @@ object AppSettings {
     private const val KEY_DOWNLOAD_LIKED_SONGS = "download_liked_songs"
     private const val KEY_CROSSFADE = "crossfade_seconds"
     private const val KEY_SMART_FADE = "smart_fade_enabled"
+    private const val KEY_AUTO_UPDATE = "auto_update_enabled"
     private const val KEY_HAPTIC_FEEDBACK = "haptic_feedback_enabled"
     private const val KEY_AUTOMIX_ART_TRANSITION = "automix_art_transition"
     private const val KEY_AUTOMIX_MINI_ART_TRANSITION = "automix_mini_art_transition"

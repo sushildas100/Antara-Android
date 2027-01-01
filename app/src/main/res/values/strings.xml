@@ -1663,4 +1663,6 @@
     <string name="connect_footer">Works on the same Wi-Fi or Ethernet network, on this phone\'s hotspot, and over USB tethering. A paired PC reconnects by itself, even after a restart or an IP address change.</string>
     <string name="connect_download_pc">Download Antara for PC</string>
     <string name="connect_download_pc_subtitle">The desktop app, free on GitHub</string>
+    <string name="auto_update">Automatic updates</string>
+    <string name="auto_update_subtitle">Downloads new versions over Wi-Fi and installs them while Antara isn’t in use.</string>
 </resources>
