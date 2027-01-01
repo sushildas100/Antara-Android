@@ -99,6 +99,9 @@ import com.sushil.antara.ui.components.MessageState
 import com.sushil.antara.ui.components.PullToRefresh
 import com.sushil.antara.ui.components.SignInBanner
 import com.sushil.antara.ui.components.Snowfall
+import com.sushil.antara.ui.components.HomeEnding
+import com.sushil.antara.ui.components.SoundWave
+import com.sushil.antara.ui.components.BAR_GUTTER
 import com.sushil.antara.ui.components.feedMoreSkeleton
 import com.sushil.antara.ui.components.feedSkeleton
 import com.sushil.antara.ui.components.recentlyPlayedSkeleton
@@ -204,6 +207,13 @@ fun HomeScreen(
      * calls this (the caller plays something festive) while snow falls.
      */
     onSantaCapTap: (() -> Unit)? = null,
+    /** The feed has no more pages, so the scroll ends on [HomeEnding]. */
+    atEnd: Boolean = false,
+    /**
+     * How wide the top bar's buttons stand at the trailing end, in px: the
+     * heading's [SoundWave] runs up to them. Zero until they are measured.
+     */
+    topActionsWidth: () -> Int = { 0 },
 ) {
     val occasion = rememberOccasion()
     // Each tap of the dressed mark starts a fresh flurry.
@@ -252,7 +262,7 @@ fun HomeScreen(
             },
         ) {
             if (title != null) {
-                item { HomeTitle(title, replayYear, occasion, onMarkTap) }
+                item { HomeTitle(title, replayYear, occasion, onMarkTap, isPlaying, topActionsWidth) }
             }
             if (!signedIn && onSignIn != null) {
                 item {
@@ -331,7 +341,13 @@ fun HomeScreen(
                         // A chip's feed is YouTube's page, not the listener's Home.
                         speedDialGrid = speedDialOn && !chipFeed,
                     )
-                    if (loadingMore) feedMoreSkeleton()
+                    if (loadingMore) {
+                        feedMoreSkeleton()
+                    } else if (atEnd && state.data.isNotEmpty()) {
+                        item(key = "home-ending") {
+                            HomeEnding(isPlaying, Modifier.padding(top = 20.dp))
+                        }
+                    }
                 }
             }
         }
@@ -706,6 +722,9 @@ private fun HomeTitle(
     occasion: Occasion? = null,
     /** A tap on the mark while it is dressed up. */
     onMarkTap: () -> Unit = {},
+    isPlaying: Boolean = false,
+    /** See [HomeScreen]. */
+    topActionsWidth: () -> Int = { 0 },
     modifier: Modifier = Modifier,
 ) {
     val style = MaterialTheme.typography.displayLarge
@@ -768,6 +787,20 @@ private fun HomeTitle(
                 Spacer(Modifier.width(14.dp))
                 ReplayYearButton(replayYear, height = logoHeight * 0.68f)
             }
+            // What is left of the row, up to the top bar's buttons. They hang
+            // above this row, so the wave climbs to meet them.
+            val density = LocalDensity.current
+            SoundWave(
+                isPlaying = isPlaying,
+                endRise = topPadding + TOP_ACTIONS_RISE,
+                endInset = {
+                    with(density) {
+                        val actions = topActionsWidth().toFloat().coerceAtLeast(TOP_ACTION_MIN.toPx())
+                        (BAR_GUTTER - PAGE_GUTTER + WAVE_GAP).toPx() + actions
+                    }
+                },
+                modifier = Modifier.padding(start = WAVE_GAP).weight(1f).height(markHeight),
+            )
         }
         // "Listen now" is hidden for now; the wordmark above stays.
         // Text(
@@ -777,6 +810,15 @@ private fun HomeTitle(
         // )
     }
 }
+
+/** How far the top bar's buttons are centred above the top of the page's first row. */
+private val TOP_ACTIONS_RISE = 10.dp
+
+/** The top bar's one button that is always there: the account photo. */
+private val TOP_ACTION_MIN = 44.dp
+
+/** Clear space at either end of the wave. */
+private val WAVE_GAP = 12.dp
 
 /** The wordmark's height against the heading's font size. */
 private const val LOGO_TO_FONT = 0.9f
