@@ -799,7 +799,7 @@ private fun HomeTitle(
                         (BAR_GUTTER - PAGE_GUTTER + WAVE_GAP).toPx() + actions
                     }
                 },
-                modifier = Modifier.padding(start = WAVE_GAP).weight(1f).height(logoHeight),
+                modifier = Modifier.padding(start = WAVE_GAP).weight(1f).height(markHeight),
             )
         }
         // "Listen now" is hidden for now; the wordmark above stays.

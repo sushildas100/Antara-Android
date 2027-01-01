@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -66,7 +67,8 @@ private val WORDS = listOf("Every song has", "its Antara")
  */
 @Composable
 internal fun HomeEnding(isPlaying: Boolean, modifier: Modifier = Modifier) {
-    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val page = MaterialTheme.colorScheme.background
+    val dark = page.luminance() < 0.5f
     val cassette = painterResource(if (dark) Res.drawable.cassette_dark else Res.drawable.cassette_light)
     val seconds = rememberMotionSeconds(rememberBrandMotion(isPlaying))
     val measurer = rememberTextMeasurer()
@@ -98,8 +100,10 @@ internal fun HomeEnding(isPlaying: Boolean, modifier: Modifier = Modifier) {
                 .drawWithCache {
                     val unit = size.width / BOARD_W
                     val ink = if (dark) Color.White else Color(0xFF1B1030)
-                    val inkTop = if (dark) 0.30f else 0.26f
-                    val inkBottom = if (dark) 0.13f else 0.12f
+                    // Mixed into the page rather than see-through: the letters
+                    // are set close enough to touch, and would show double there.
+                    val inkTop = lerp(page, ink, if (dark) 0.30f else 0.26f)
+                    val inkBottom = lerp(page, ink, if (dark) 0.13f else 0.12f)
                     val glow = if (dark) 0.85f else 0.5f
                     onDrawBehind {
                         scale(unit, unit, pivot = Offset.Zero) {
@@ -110,7 +114,7 @@ internal fun HomeEnding(isPlaying: Boolean, modifier: Modifier = Modifier) {
                                 drawText(
                                     textLayoutResult = text,
                                     brush = Brush.verticalGradient(
-                                        listOf(ink.copy(alpha = inkTop), ink.copy(alpha = inkBottom)),
+                                        listOf(inkTop, inkBottom),
                                         startY = text.firstBaseline - 72f,
                                         endY = text.firstBaseline + 20f,
                                     ),
