@@ -1731,4 +1731,11 @@
     <string name="connect_footer">Aynı Wi-Fi veya Ethernet ağında, bu telefonun erişim noktasında ve USB üzerinden internet paylaşımında çalışır. Eşleştirilen bilgisayar, yeniden başlatma veya IP adresi değişikliğinden sonra bile kendiliğinden yeniden bağlanır.</string>
     <string name="connect_download_pc">Bilgisayar için Antara\'u indir</string>
     <string name="connect_download_pc_subtitle">Masaüstü uygulaması, GitHub\'da ücretsiz</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_developed_by">Geliştiren: %1$s</string>
+    <string name="about_source_code">Kaynak kodu</string>
+    <string name="about_developer">Geliştirici</string>
+    <string name="about_whats_new">Yenilikler</string>
+    <string name="about_licences">Lisanslar</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n© 2026 Kushagra Singh ve BitChord katkıcılarının kodunu içerir.\n\nGNU Genel Kamu Lisansı v3 kapsamında özgür yazılımdır, garanti verilmez. Bu lisans kapsamında paylaşabilir ve değiştirebilirsiniz. Kaynak kodu ve tüm bildirimler GitHub üzerindedir.</string>
 </resources>

@@ -76,7 +76,7 @@ data class AddonManifest(
      * `bitchordAuth`: the addon only serves the genuine Antara app, so every
      * request has to carry [AddonAuth]'s token and proof. Absent means nothing
      * is sent. An addon that leaves it out but answers `401` with
-     * `WWW-Authenticate: Antara` is handled the same way, one round trip
+     * `WWW-Authenticate: BitChord` is handled the same way, one round trip
      * later. Read through [requiresBitChordAuth].
      */
     @SerialName("bitchordAuth") val bitchordAuth: JsonElement? = null,

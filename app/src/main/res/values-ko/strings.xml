@@ -1621,4 +1621,11 @@
     <string name="connect_footer">같은 Wi-Fi 또는 이더넷 네트워크, 이 휴대전화의 핫스팟, USB 테더링에서 작동합니다. 페어링한 PC는 다시 시작하거나 IP 주소가 바뀌어도 자동으로 다시 연결됩니다.</string>
     <string name="connect_download_pc">PC용 Antara 다운로드</string>
     <string name="connect_download_pc_subtitle">데스크톱 앱, GitHub에서 무료</string>
+    <string name="about_version">버전 %1$s</string>
+    <string name="about_developed_by">개발: %1$s</string>
+    <string name="about_source_code">소스 코드</string>
+    <string name="about_developer">개발자</string>
+    <string name="about_whats_new">새로운 기능</string>
+    <string name="about_licences">라이선스</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n© 2026 Kushagra Singh 및 BitChord 기여자의 코드를 포함합니다.\n\nGNU General Public License v3에 따른 자유 소프트웨어이며 보증은 제공되지 않습니다. 이 라이선스에 따라 공유하고 수정할 수 있습니다. 소스 코드와 전체 고지는 GitHub에 있습니다.</string>
 </resources>

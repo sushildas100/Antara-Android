@@ -1774,4 +1774,11 @@
     <string name="connect_footer">Funktioniert im selben WLAN- oder Ethernet-Netzwerk, über den Hotspot dieses Telefons und per USB-Tethering. Ein gekoppelter PC verbindet sich von selbst wieder, auch nach einem Neustart oder einem Wechsel der IP-Adresse.</string>
     <string name="connect_download_pc">Antara für PC herunterladen</string>
     <string name="connect_download_pc_subtitle">Die Desktop-App, kostenlos auf GitHub</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_developed_by">Entwickelt von %1$s</string>
+    <string name="about_source_code">Quellcode</string>
+    <string name="about_developer">Entwickler</string>
+    <string name="about_whats_new">Neuigkeiten</string>
+    <string name="about_licences">Lizenzen</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nEnthält Code © 2026 Kushagra Singh und die BitChord-Mitwirkenden.\n\nFreie Software unter der GNU General Public License v3, ohne Gewährleistung. Du darfst sie unter dieser Lizenz weitergeben und verändern. Der Quellcode und die vollständigen Hinweise sind auf GitHub.</string>
 </resources>

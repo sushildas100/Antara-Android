@@ -1745,4 +1745,11 @@
     <string name="connect_footer">Berfungsi di jaringan Wi-Fi atau Ethernet yang sama, di hotspot ponsel ini, dan lewat tethering USB. PC yang sudah tersambung akan terhubung kembali sendiri, bahkan setelah dimulai ulang atau berganti alamat IP.</string>
     <string name="connect_download_pc">Unduh Antara untuk PC</string>
     <string name="connect_download_pc_subtitle">Aplikasi desktop, gratis di GitHub</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_developed_by">Dikembangkan oleh %1$s</string>
+    <string name="about_source_code">Kode sumber</string>
+    <string name="about_developer">Pengembang</string>
+    <string name="about_whats_new">Yang baru</string>
+    <string name="about_licences">Lisensi</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nBerisi kode © 2026 Kushagra Singh dan para kontributor BitChord.\n\nPerangkat lunak bebas di bawah Lisensi Publik Umum GNU v3, tanpa jaminan. Anda boleh membagikan dan mengubahnya di bawah lisensi tersebut. Kode sumber dan pemberitahuan lengkap ada di GitHub.</string>
 </resources>

@@ -1745,4 +1745,11 @@
     <string name="connect_footer">适用于同一 Wi-Fi 或以太网、本手机的热点以及 USB 网络共享。已配对的电脑会自动重新连接，即使重启或 IP 地址变更后也一样。</string>
     <string name="connect_download_pc">下载电脑版 Antara</string>
     <string name="connect_download_pc_subtitle">桌面应用，在 GitHub 上免费获取</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_developed_by">由 %1$s 开发</string>
+    <string name="about_source_code">源代码</string>
+    <string name="about_developer">开发者</string>
+    <string name="about_whats_new">新功能</string>
+    <string name="about_licences">许可证</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n包含 © 2026 Kushagra Singh 及 BitChord 贡献者的代码。\n\n本软件是基于 GNU 通用公共许可证第 3 版的自由软件，不提供任何担保。你可以根据该许可证分享和修改。源代码和完整声明见 GitHub。</string>
 </resources>

@@ -74,7 +74,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
      * carry [AddonAuth]'s token and proof.
      *
      * Learned rather than configured: the manifest declares `bitchordAuth`, or
-     * a request comes back `401` with `WWW-Authenticate: Antara`. Until then
+     * a request comes back `401` with `WWW-Authenticate: BitChord`. Until then
      * nothing is sent, so an addon that never asked never sees a credential.
      */
     @Volatile
@@ -369,7 +369,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
      * is precisely the miss the caller is equipped to handle and not something
      * to log as a fault.
      *
-     * A `401` carrying `WWW-Authenticate: Antara` is the addon asking for
+     * A `401` carrying `WWW-Authenticate: BitChord` is the addon asking for
      * [AddonAuth]. The request is sent again at once with credentials. If an
      * addon reports the token `expired` or `invalid_token`, one fresh token is
      * fetched and the request tried once more. Any other refusal is final and
@@ -635,7 +635,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
         /** [body]'s "send again now": an auth handshake, not back-pressure. */
         private const val RETRY_NOW = -1L
 
-        /** The `error="..."` parameter of a `WWW-Authenticate: Antara` challenge. */
+        /** The `error="..."` parameter of a `WWW-Authenticate: BitChord` challenge. */
         private val AUTH_ERROR = Regex("""error="([^"]*)"""")
         private const val BACKOFF_BASE_MS = 500L
         /** The longest cooldown recorded from a 429's `Retry-After`. */

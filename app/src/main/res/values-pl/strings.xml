@@ -1826,4 +1826,11 @@
     <string name="connect_footer">Działa w tej samej sieci Wi-Fi lub Ethernet, przez hotspot tego telefonu i przez udostępnianie internetu przez USB. Sparowany komputer łączy się ponownie sam, nawet po restarcie lub zmianie adresu IP.</string>
     <string name="connect_download_pc">Pobierz Antara na komputer</string>
     <string name="connect_download_pc_subtitle">Aplikacja na komputer, za darmo na GitHubie</string>
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_developed_by">Autor: %1$s</string>
+    <string name="about_source_code">Kod źródłowy</string>
+    <string name="about_developer">Deweloper</string>
+    <string name="about_whats_new">Co nowego</string>
+    <string name="about_licences">Licencje</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nZawiera kod © 2026 Kushagra Singh i współtwórcy BitChord.\n\nWolne oprogramowanie na licencji GNU General Public License v3, bez gwarancji. Możesz je udostępniać i zmieniać na warunkach tej licencji. Kod źródłowy i pełne informacje są na GitHubie.</string>
 </resources>

@@ -1751,4 +1751,11 @@
     <string name="connect_footer">ใช้งานได้บนเครือข่าย Wi-Fi หรือ Ethernet เดียวกัน บนฮอตสปอตของโทรศัพท์เครื่องนี้ และผ่านการแชร์อินเทอร์เน็ตทาง USB PC ที่จับคู่แล้วจะเชื่อมต่อใหม่เอง แม้หลังรีสตาร์ตหรือเปลี่ยนที่อยู่ IP</string>
     <string name="connect_download_pc">ดาวน์โหลด Antara สำหรับ PC</string>
     <string name="connect_download_pc_subtitle">แอปเดสก์ท็อป ฟรีบน GitHub</string>
+    <string name="about_version">เวอร์ชัน %1$s</string>
+    <string name="about_developed_by">พัฒนาโดย %1$s</string>
+    <string name="about_source_code">ซอร์สโค้ด</string>
+    <string name="about_developer">นักพัฒนา</string>
+    <string name="about_whats_new">มีอะไรใหม่</string>
+    <string name="about_licences">สัญญาอนุญาต</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nมีโค้ด © 2026 Kushagra Singh และผู้ร่วมพัฒนา BitChord\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU General Public License v3 โดยไม่มีการรับประกัน คุณสามารถแบ่งปันและแก้ไขได้ภายใต้สัญญาอนุญาตนี้ ซอร์สโค้ดและประกาศฉบับเต็มอยู่บน GitHub</string>
 </resources>

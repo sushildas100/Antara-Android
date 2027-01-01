@@ -1543,4 +1543,11 @@
     <string name="smart_track_buffering_subtitle">ذخیره موقت کل آهنگ برای جلوگیری از قطع پخش. فضای ذخیره‌سازی و داده بیشتری مصرف می‌کند</string>
     <string name="connect_download_pc">دانلود Antara برای رایانه</string>
     <string name="connect_download_pc_subtitle">برنامهٔ دسکتاپ، رایگان در GitHub</string>
+    <string name="about_version">نسخهٔ %1$s</string>
+    <string name="about_developed_by">توسعه‌یافته توسط %1$s</string>
+    <string name="about_source_code">کد منبع</string>
+    <string name="about_developer">توسعه‌دهنده</string>
+    <string name="about_whats_new">تازه‌ها</string>
+    <string name="about_licences">مجوزها</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nشامل کد © 2026 Kushagra Singh و مشارکت‌کنندگان BitChord است.\n\nنرم‌افزار آزاد تحت مجوز عمومی همگانی گنو نسخهٔ ۳، بدون ضمانت. می‌توانید آن را طبق همین مجوز به اشتراک بگذارید و تغییر دهید. کد منبع و اطلاعیه‌های کامل در GitHub قرار دارند.</string>
 </resources>

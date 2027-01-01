@@ -1784,4 +1784,11 @@
     <string name="connect_footer">Funciona na mesma rede Wi-Fi ou Ethernet, no hotspot deste celular e por ancoragem USB. Um PC pareado se reconecta sozinho, mesmo após reiniciar ou mudar de endereço IP.</string>
     <string name="connect_download_pc">Baixar o Antara para PC</string>
     <string name="connect_download_pc_subtitle">O app para computador, grátis no GitHub</string>
+    <string name="about_version">Versão %1$s</string>
+    <string name="about_developed_by">Desenvolvido por %1$s</string>
+    <string name="about_source_code">Código-fonte</string>
+    <string name="about_developer">Desenvolvedor</string>
+    <string name="about_whats_new">Novidades</string>
+    <string name="about_licences">Licenças</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nContém código © 2026 Kushagra Singh e os colaboradores do BitChord.\n\nSoftware livre sob a Licença Pública Geral GNU v3, sem garantia. Você pode compartilhá-lo e modificá-lo sob essa licença. O código-fonte e os avisos completos estão no GitHub.</string>
 </resources>

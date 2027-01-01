@@ -1685,4 +1685,11 @@
     <string name="connect_footer">Hoạt động trên cùng mạng Wi-Fi hoặc Ethernet, qua điểm phát sóng của điện thoại này và chia sẻ kết nối qua USB. Máy tính đã ghép đôi sẽ tự kết nối lại, kể cả sau khi khởi động lại hoặc đổi địa chỉ IP.</string>
     <string name="connect_download_pc">Tải Antara cho máy tính</string>
     <string name="connect_download_pc_subtitle">Ứng dụng máy tính, miễn phí trên GitHub</string>
+    <string name="about_version">Phiên bản %1$s</string>
+    <string name="about_developed_by">Phát triển bởi %1$s</string>
+    <string name="about_source_code">Mã nguồn</string>
+    <string name="about_developer">Nhà phát triển</string>
+    <string name="about_whats_new">Có gì mới</string>
+    <string name="about_licences">Giấy phép</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nCó chứa mã © 2026 Kushagra Singh và những người đóng góp cho BitChord.\n\nPhần mềm tự do theo Giấy phép Công cộng GNU v3, không có bảo hành. Bạn có thể chia sẻ và sửa đổi theo giấy phép đó. Mã nguồn và thông báo đầy đủ có trên GitHub.</string>
 </resources>

@@ -1746,4 +1746,11 @@
     <string name="connect_footer">同じWi-FiまたはEthernetネットワーク、このスマートフォンのテザリング、USBテザリングで利用できます。ペア設定したPCは、再起動やIPアドレスの変更後も自動で再接続します。</string>
     <string name="connect_download_pc">PC版Antaraをダウンロード</string>
     <string name="connect_download_pc_subtitle">デスクトップアプリ（GitHubで無料）</string>
+    <string name="about_version">バージョン %1$s</string>
+    <string name="about_developed_by">開発者：%1$s</string>
+    <string name="about_source_code">ソースコード</string>
+    <string name="about_developer">開発者</string>
+    <string name="about_whats_new">新機能</string>
+    <string name="about_licences">ライセンス</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n© 2026 Kushagra Singh および BitChord コントリビューターのコードを含みます。\n\nGNU General Public License v3 に基づくフリーソフトウェアです。保証はありません。このライセンスの下で共有および変更できます。ソースコードと完全な表示は GitHub にあります。</string>
 </resources>

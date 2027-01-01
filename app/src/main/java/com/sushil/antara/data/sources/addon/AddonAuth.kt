@@ -47,7 +47,7 @@ import java.util.concurrent.TimeUnit
  *
  * Opt-in per addon. Nothing is sent unless the addon's manifest declares
  * `bitchordAuth`, or it answers a request with `401` and
- * `WWW-Authenticate: Antara`. Other addons never see the token. Even when
+ * `WWW-Authenticate: BitChord`. Other addons never see the token. Even when
  * they do, a proof is bound to one host, so it cannot be replayed to another.
  *
  * Wire format: "Addon auth" in the Antara addon docs, protocol version 1.

@@ -1818,4 +1818,11 @@
     <string name="connect_footer">Работает в одной сети Wi-Fi или Ethernet, через точку доступа этого телефона и через USB-модем. Сопряжённый ПК переподключается сам, даже после перезагрузки или смены IP-адреса.</string>
     <string name="connect_download_pc">Скачать Antara для ПК</string>
     <string name="connect_download_pc_subtitle">Приложение для компьютера, бесплатно на GitHub</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_developed_by">Разработчик: %1$s</string>
+    <string name="about_source_code">Исходный код</string>
+    <string name="about_developer">Разработчик</string>
+    <string name="about_whats_new">Что нового</string>
+    <string name="about_licences">Лицензии</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nСодержит код © 2026 Kushagra Singh и участники проекта BitChord.\n\nСвободное программное обеспечение под лицензией GNU General Public License v3, без гарантий. Вы можете распространять и изменять его на условиях этой лицензии. Исходный код и полные уведомления доступны на GitHub.</string>
 </resources>
