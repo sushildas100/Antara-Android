@@ -33,12 +33,14 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 
 /**
- * Keeps the phone app up to date by itself: looks for a release every few hours,
- * downloads it over Wi-Fi and installs it while the app is not in use.
+ * Keeps the phone app up to date: looks for a release every few hours and
+ * downloads it over Wi-Fi, so that the app's own update prompt can offer to
+ * install it at once.
  *
- * From Android 12 an app may replace itself without a prompt once the listener
- * allows it to install apps. Anywhere that doesn't hold, the system asks for a
- * confirmation instead, and that request becomes a notification to tap.
+ * With [AppSettings.autoUpdateEnabled] on it doesn't ask, and installs the update
+ * while the app is not in use. From Android 12 an app may replace itself without a
+ * prompt once the listener allows it to install apps. Anywhere that doesn't hold,
+ * the system wants a confirmation, and that request becomes a notification to tap.
  *
  * The TV app shares these sources but keeps its own prompt, and a dev build has
  * no release of its own, so neither schedules anything.
@@ -63,35 +65,31 @@ object AppAutoUpdate {
     fun install(context: Context) {
         if (!supported) return
         val app = context.applicationContext
+        // WorkManager opens its database on first use, which startup need not wait for.
         scope.launch {
-            AppSettings.autoUpdateEnabled.collect { enabled ->
-                val work = WorkManager.getInstance(app)
-                if (enabled) {
-                    val request = PeriodicWorkRequestBuilder<UpdateWorker>(CHECK_HOURS, TimeUnit.HOURS)
-                        .setConstraints(
-                            Constraints.Builder()
-                                .setRequiredNetworkType(NetworkType.UNMETERED)
-                                .setRequiresBatteryNotLow(true)
-                                .build(),
-                        )
-                        .build()
-                    work.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
-                } else {
-                    work.cancelUniqueWork(WORK_NAME)
-                }
-            }
+            val request = PeriodicWorkRequestBuilder<UpdateWorker>(CHECK_HOURS, TimeUnit.HOURS)
+                .setConstraints(
+                    Constraints.Builder()
+                        .setRequiredNetworkType(NetworkType.UNMETERED)
+                        .setRequiresBatteryNotLow(true)
+                        .build(),
+                )
+                .build()
+            WorkManager.getInstance(app)
+                .enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
         }
     }
 
     class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
         override suspend fun doWork(): Result {
-            if (!supported || !AppSettings.autoUpdateEnabled.value) return Result.success()
+            if (!supported) return Result.success()
             AppUpdateChecker.check()
             val update = AppUpdateChecker.available.value ?: return Result.success()
             // Nothing is installed unattended without a published digest to hold it to.
             if (update.apkUrl == null || update.apkSha256 == null) return Result.success()
-            if (prefs(applicationContext).getString(KEY_SKIPPED, null) == update.version) return Result.success()
             val apk = AppUpdateChecker.downloadInBackground(applicationContext) ?: return Result.success()
+            if (!AppSettings.autoUpdateEnabled.value) return Result.success()
+            if (prefs(applicationContext).getString(KEY_SKIPPED, null) == update.version) return Result.success()
             // Installing closes the app. In use, it waits for the next check.
             if (inUse()) return Result.success()
             runCatching { commit(applicationContext, apk, update.version) }

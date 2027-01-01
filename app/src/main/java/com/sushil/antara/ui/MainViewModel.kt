@@ -1676,10 +1676,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 .collect { reloadRemoteDetail(com.sushil.antara.data.smb.SmbConfig.BROWSE_ID) }
         }
         viewModelScope.launch {
-            // A leftover APK only means "Install Now" for the session that
-            // downloaded it — see AppUpdateChecker.clearCache.
-            AppUpdateChecker.clearCache(getApplication())
             AppUpdateChecker.check()
+            // An update fetched in the background is ready to install.
+            AppUpdateChecker.restoreDownload(getApplication())
         }
     }
 

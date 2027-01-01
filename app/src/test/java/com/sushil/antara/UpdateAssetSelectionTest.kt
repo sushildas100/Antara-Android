@@ -83,4 +83,12 @@ class UpdateAssetSelectionTest {
     fun `TV has nothing to offer when no release has a TV APK`() {
         assertNull(AppUpdateChecker.findTvUpdate(releases(listOf("Antara-v1.12.apk")), emptyList(), "AntaraTV-"))
     }
+
+    @Test
+    fun aBackgroundDownloadIsKeptOnlyWhileItIsNewer() {
+        assertEquals(true, AppUpdateChecker.isForNewerVersion("antara-1.12.10.apk", "1.12.9"))
+        assertEquals(false, AppUpdateChecker.isForNewerVersion("antara-1.12.9.apk", "1.12.9"))
+        assertEquals(false, AppUpdateChecker.isForNewerVersion("antara-1.12.8.apk", "1.12.9"))
+        assertEquals(false, AppUpdateChecker.isForNewerVersion("something-else.apk", "1.12.9"))
+    }
 }

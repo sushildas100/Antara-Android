@@ -1722,5 +1722,5 @@
     <string name="about_licences">授權條款</string>
     <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\n包含 © 2026 Kushagra Singh 及 BitChord 貢獻者的程式碼。\n\n本軟體是採用 GNU 通用公共授權條款第 3 版的自由軟體，不提供任何擔保。你可以依該授權條款分享和修改。原始碼和完整聲明請見 GitHub。</string>
     <string name="auto_update">自動更新</string>
-    <string name="auto_update_subtitle">透過 Wi-Fi 下載新版本，並在未使用 Antara 時安裝。</string>
+    <string name="auto_update_subtitle">在未使用 Antara 時安裝新版本。關閉後，Antara 會先詢問你。</string>
 </resources>

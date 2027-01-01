@@ -117,6 +117,17 @@ jobs:
         path: release-apks/AntaraTV-v*.apk
         if-no-files-found: error
 
+    # The app shows this text in its update prompt: RELEASE_NOTES.md, then which
+    # file to pick for anyone downloading by hand.
+    - name: Write the release text
+      run: |
+        V="$ANTARA_VERSION_NAME"
+        {
+          cat RELEASE_NOTES.md
+          echo
+          echo "**Which file?** Phone: \`Antara-v${V}_arm64-v8a.apk\` (most phones) or \`Antara-v${V}.apk\` (any). Android TV: \`AntaraTV-v${V}.apk\`. Wear OS: \`AntaraWear-v${V}.apk\`."
+        } > release-body.md
+
     # Started by hand on another branch, this is a signed test build only.
     - name: Publish GitHub Release
       if: github.ref == 'refs/heads/main'
@@ -124,11 +135,6 @@ jobs:
       with:
         tag_name: v${{ env.ANTARA_VERSION_NAME }}
         name: Antara v${{ env.ANTARA_VERSION_NAME }}
-        body: |
-          Automated Antara Android release for commit ${{ github.sha }}.
-
-          **Phone:** Download `Antara-v${{ env.ANTARA_VERSION_NAME }}_arm64-v8a.apk` (most modern phones) or `Antara-v${{ env.ANTARA_VERSION_NAME }}.apk` (universal).
-          **Android TV:** Download `AntaraTV-v${{ env.ANTARA_VERSION_NAME }}.apk`.
-          **Wear OS:** Download `AntaraWear-v${{ env.ANTARA_VERSION_NAME }}.apk`.
+        body_path: release-body.md
         files: release-apks/*.apk
         make_latest: true

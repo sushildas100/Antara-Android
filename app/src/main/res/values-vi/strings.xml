@@ -1693,5 +1693,5 @@
     <string name="about_licences">Giấy phép</string>
     <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nCó chứa mã © 2026 Kushagra Singh và những người đóng góp cho BitChord.\n\nPhần mềm tự do theo Giấy phép Công cộng GNU v3, không có bảo hành. Bạn có thể chia sẻ và sửa đổi theo giấy phép đó. Mã nguồn và thông báo đầy đủ có trên GitHub.</string>
     <string name="auto_update">Tự động cập nhật</string>
-    <string name="auto_update_subtitle">Tải phiên bản mới qua Wi-Fi và cài đặt khi không dùng Antara.</string>
+    <string name="auto_update_subtitle">Cài đặt phiên bản mới khi không dùng Antara. Khi tắt, Antara sẽ hỏi bạn trước.</string>
 </resources>

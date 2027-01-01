@@ -192,12 +192,12 @@ object AppUpdateChecker {
     }
 
     /**
-     * Wipes any APK left over from a previous run. Called once at cold start
-     * so a downloaded update is only ever "Install Now" for the session that
-     * downloaded it — the next launch starts clean rather than trying to work
-     * out whether a leftover file is still good.
+     * Sorts out APKs left over from a previous run. Called once at cold start,
+     * after [check]. One that [AppAutoUpdate] already fetched for the update on
+     * offer is verified again and goes straight to "Install Now"; those this
+     * app has caught up with are deleted.
      */
-    suspend fun clearCache(context: Context) = withContext(Dispatchers.IO) {
+    suspend fun restoreDownload(context: Context) = withContext(Dispatchers.IO) {
         // The download now outlives the activity, so this can run in a process
         // that is still downloading, or already holds a finished APK that the
         // dialog offers as "Install Now": leave both alone.
@@ -205,10 +205,22 @@ object AppUpdateChecker {
         // A half-finished `.part` file is kept on purpose: it is what lets an
         // interrupted download pick up where it stopped instead of starting over
         // (a leftover for an older version is removed by the next [downloadApk]).
-        File(context.cacheDir, CACHE_SUBDIR).listFiles()?.forEach {
-            if (!it.name.endsWith(PARTIAL_SUFFIX)) it.delete()
+        val dir = File(context.cacheDir, CACHE_SUBDIR)
+        dir.listFiles()?.forEach {
+            if (!it.name.endsWith(PARTIAL_SUFFIX) && !isForNewerVersion(it.name, BuildConfig.VERSION_NAME)) it.delete()
         }
+        val info = _available.value ?: return@withContext
+        val target = File(dir, apkName(info.version))
+        if (isIntact(info, target)) _download.value = DownloadState.Ready(target)
     }
+
+    /** Whether [file] is the whole of [info]'s APK. Never so without a published digest to compare. */
+    private fun isIntact(info: UpdateInfo, file: File): Boolean =
+        info.apkSha256 != null && file.exists() && verifyDownload(info.apkSize, info.apkSha256, file) == null
+
+    /** Whether a finished download, named by [apkName], is still ahead of [current]. */
+    internal fun isForNewerVersion(fileName: String, current: String): Boolean =
+        isNewer(fileName.removePrefix("antara-").removeSuffix(".apk"), current)
 
     /**
      * One release carries the phone app and the TV app, each as a universal
@@ -323,9 +335,7 @@ object AppUpdateChecker {
         val target = File(dir, apkName(info.version))
         val partial = File(dir, target.name + PARTIAL_SUFFIX)
         // Already here and intact, from a background download the user hasn't installed yet.
-        if (info.apkSha256 != null && target.exists() &&
-            verifyDownload(info.apkSize, info.apkSha256, target) == null
-        ) {
+        if (isIntact(info, target)) {
             _download.value = DownloadState.Ready(target)
             return@withContext
         }

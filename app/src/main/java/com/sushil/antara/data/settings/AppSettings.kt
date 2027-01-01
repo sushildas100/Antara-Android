@@ -332,8 +332,8 @@ object AppSettings {
      */
     val hapticFeedbackEnabled = MutableStateFlow(true)
 
-    /** Whether new releases are downloaded and installed by themselves. See AppAutoUpdate. */
-    val autoUpdateEnabled = MutableStateFlow(true)
+    /** Whether a new release is installed without asking first. See AppAutoUpdate. */
+    val autoUpdateEnabled = MutableStateFlow(false)
 
     private val _autoMixArtwork = MutableStateFlow(AutoMixArtworkPreferences())
     val autoMixArtwork = _autoMixArtwork.asStateFlow()
@@ -1260,7 +1260,7 @@ object AppSettings {
         smartFadeEnabled.value = prefs.getBoolean(KEY_SMART_FADE, false)
         hapticFeedbackEnabled.value = prefs.getBoolean(KEY_HAPTIC_FEEDBACK, true)
         HapticsSettings.enabled = hapticFeedbackEnabled.value
-        autoUpdateEnabled.value = prefs.getBoolean(KEY_AUTO_UPDATE, true)
+        autoUpdateEnabled.value = prefs.getBoolean(KEY_AUTO_UPDATE, false)
         _autoMixArtwork.value = AutoMixArtworkPreferences(
             artTransition = prefs.getBoolean(KEY_AUTOMIX_ART_TRANSITION, false),
             miniPlayerTransition = prefs.getBoolean(KEY_AUTOMIX_MINI_ART_TRANSITION, false),

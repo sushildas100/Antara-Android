@@ -1664,5 +1664,5 @@
     <string name="connect_download_pc">Download Antara for PC</string>
     <string name="connect_download_pc_subtitle">The desktop app, free on GitHub</string>
     <string name="auto_update">Automatic updates</string>
-    <string name="auto_update_subtitle">Downloads new versions over Wi-Fi and installs them while Antara isn’t in use.</string>
+    <string name="auto_update_subtitle">Installs new versions while Antara isn’t in use. When off, Antara asks you first.</string>
 </resources>
