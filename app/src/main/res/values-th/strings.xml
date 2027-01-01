@@ -1756,7 +1756,7 @@
     <string name="about_developer">นักพัฒนา</string>
     <string name="about_whats_new">มีอะไรใหม่</string>
     <string name="about_licences">สัญญาอนุญาต</string>
-    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nมีโค้ด © 2026 Kushagra Singh และผู้ร่วมพัฒนา BitChord\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU General Public License v3 โดยไม่มีการรับประกัน คุณสามารถแบ่งปันและแก้ไขได้ภายใต้สัญญาอนุญาตนี้ ซอร์สโค้ดและประกาศฉบับเต็มอยู่บน GitHub</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU General Public License v3 โดยไม่มีการรับประกัน คุณสามารถแบ่งปันและแก้ไขได้ภายใต้สัญญาอนุญาตนี้ ซอร์สโค้ดและประกาศฉบับเต็มอยู่บน GitHub</string>
     <string name="auto_update">อัปเดตอัตโนมัติ</string>
     <string name="auto_update_subtitle">ติดตั้งเวอร์ชันใหม่เมื่อไม่ได้ใช้ Antara หากปิดอยู่ Antara จะถามคุณก่อน</string>
 </resources>
