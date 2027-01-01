@@ -20,9 +20,12 @@ import androidx.compose.ui.unit.sp
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppFont
 
-// Apple Music's signature red. No longer the primary accent, but kept for the
-// spots (Replay's rank badge) that want that specific red regardless of theme.
-val AccentRed = Color(0xFFFA2D48)
+// The pink at the centre of Antara's logo. No longer the primary accent, but kept
+// for the spots (Replay's rank badge) that want it regardless of theme.
+val AccentRed = Color(0xFFFF2D78)
+
+/** The logo's own run of colour: saffron, through pink, to violet. */
+val AntaraGradient = listOf(Color(0xFFFF9F1C), AccentRed, Color(0xFF7B2FF7))
 
 private val DarkColors = darkColorScheme(
     primary = Color.White,

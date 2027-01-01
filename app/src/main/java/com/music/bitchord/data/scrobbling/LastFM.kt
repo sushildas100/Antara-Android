@@ -89,7 +89,7 @@ object LastFM {
         extra: Map<String, String> = emptyMap(),
         format: String = "json",
     ) {
-        headers.append(HttpHeaders.UserAgent, "BitChord (https://github.com/TeamBitChord/BitChord)")
+        headers.append(HttpHeaders.UserAgent, "Antara (https://github.com/sushildas100/Antara-Android)")
         val paramsForSig =
             mutableMapOf(
                 "method" to method,

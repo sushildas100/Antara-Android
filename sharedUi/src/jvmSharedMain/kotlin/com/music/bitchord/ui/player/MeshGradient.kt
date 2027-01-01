@@ -289,12 +289,12 @@ const val MESH_CYCLE_MILLIS = 3_600
 
 /**
  * BitChord's own colours, for the surfaces that have no artwork to take them
- * from: the welcome pages and the sign-in card on Home. Starts on Apple
- * Music's red and wanders off from there.
+ * from: the welcome pages and the sign-in card on Home. Starts on
+ * Antara's own colours and wanders off from there.
  */
 val WelcomeMeshPalettes: List<MeshPalette> = listOf(
-    // Red, violet, ember.
-    MeshPalette(listOf(Color(0xFFFA2D48), Color(0xFF7B2FF7), Color(0xFFFF7A45), Color(0xFF2E1A8A))),
+    // Antara: the logo's saffron, pink and violet.
+    MeshPalette(listOf(Color(0xFFFF2D78), Color(0xFF7B2FF7), Color(0xFFFF9F1C), Color(0xFF2E1A8A))),
     // Sunset.
     MeshPalette(listOf(Color(0xFFFF4E8A), Color(0xFFFF9A3C), Color(0xFFE0245E), Color(0xFF6A1B9A))),
     // Ocean.

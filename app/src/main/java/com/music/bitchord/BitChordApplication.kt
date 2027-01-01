@@ -279,7 +279,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
                     chain.request().newBuilder()
                         .header(
                             "User-Agent",
-                            "BitChord/${BuildConfig.VERSION_NAME} (Android; +https://github.com/TeamBitChord/BitChord)",
+                            "Antara/${BuildConfig.VERSION_NAME} (Android; +https://github.com/sushildas100/Antara-Android)",
                         )
                         .build(),
                 )

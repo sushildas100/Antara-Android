@@ -9,6 +9,8 @@
 
 ### Aesthetic YouTube Music Client
 
+Developed by [**Sushil Kumar Das**](https://github.com/sushildas100)
+
 <br/>
 
 [![Latest release](https://img.shields.io/github/v/release/sushildas100/Antara-Android?style=for-the-badge&labelColor=0d1117)](https://github.com/sushildas100/Antara-Android/releases)
@@ -20,8 +22,6 @@
 [**Download**](#download) · [**Features**](#features) · [**Contributing**](#contributing) · [**Support**](#support) · [**Disclaimer**](#disclaimer)
 
 <br/>
-
-<a href="https://fmhy.net/mobile#youtube-music" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/available/fmhy/cozy.svg" alt="Featured on FMHY" height="55"/></a>
 
 </div>
 
@@ -119,7 +119,7 @@ We welcome contributions to Antara! Please review our [Contributing Guide](CONTR
 
 <h1><a id="support"></a>Support</h1>
 
-Antara is free and always will be — if it's earned a spot in your rotation, you can chip in here:
+Antara is free and always will be. It is built on BitChord, and the links below support **Kushagra Singh**, BitChord's creator:
 
 <a href="https://ko-fi.com/kushagrasinghx" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/kofi-singular-alt/cozy.svg" alt="Support me on Ko-fi" height="55"/></a>
 <a href="https://paypal.me/kuxhagrasingh" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/paypal-plural/cozy.svg" alt="Support us on PayPal" height="55"/></a>

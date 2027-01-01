@@ -103,7 +103,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
             }
             if (!manifest.isPlayable) {
                 val declared = manifest.resources.joinToString(", ")
-                throw AddonException("This addon declares $declared — BitChord needs search")
+                throw AddonException("This addon declares $declared — Antara needs search")
             }
             if (manifest.requiresBitChordAuth) authRequired = true
             manifest
@@ -392,7 +392,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
                 // failing like any other rate limit lets the caller move on to
                 // another source, and the cooldown still keeps every request
                 // off this addon until it ends.
-                if (waitMs > MAX_CALL_WAIT_MS) throw AddonUnavailable("This addon is rate limiting BitChord")
+                if (waitMs > MAX_CALL_WAIT_MS) throw AddonUnavailable("This addon is rate limiting Antara")
                 delay(waitMs)
             }
 
@@ -442,7 +442,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
                             val retryMs = retryAfterMs(response.header("Retry-After"), attempt)
                             val next = System.currentTimeMillis() + retryMs
                             if (next > quietUntilMs) quietUntilMs = next
-                            throw AddonUnavailable("This addon is rate limiting BitChord")
+                            throw AddonUnavailable("This addon is rate limiting Antara")
                         }
                         else -> retryAfterMs(response.header("Retry-After"), attempt)
                     }
@@ -474,7 +474,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
         val parsed = url.toHttpUrlOrNull() ?: throw AddonException("Invalid addon URL")
         val loopback = parsed.host == "localhost" || parsed.host == "127.0.0.1" || parsed.host == "::1"
         if (!parsed.isHttps && !loopback) {
-            throw AddonException("This addon asks for BitChord verification but isn't using HTTPS")
+            throw AddonException("This addon asks for Antara verification but isn't using HTTPS")
         }
         return AddonAuth.headersFor(parsed.host, rejectedToken)
     }

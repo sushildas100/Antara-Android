@@ -219,11 +219,7 @@ private fun ColumnScope.NamePage(
     ) {
         Column {
             Spacer(Modifier.height(56.dp))
-            Image(
-                painter = painterResource(Res.drawable.ic_logo),
-                contentDescription = null,
-                modifier = Modifier.size(width = 46.dp, height = 30.dp),
-            )
+            BrandHeader()
         }
     }
     Spacer(Modifier.height(24.dp))
@@ -297,6 +293,31 @@ private fun ColumnScope.ConnectPage(
         primary = false,
     )
     Spacer(Modifier.height(16.dp))
+}
+
+/** The mark beside the app's name, over who makes it. */
+@Composable
+private fun BrandHeader() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Image(
+            painter = painterResource(Res.drawable.ic_logo),
+            contentDescription = null,
+            modifier = Modifier.size(width = 72.dp, height = 47.dp),
+        )
+        Spacer(Modifier.width(14.dp))
+        Column {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.headlineMedium,
+                color = Color.White,
+            )
+            Text(
+                text = stringResource(R.string.about_developed_by, "Sushil Kumar Das"),
+                style = MaterialTheme.typography.labelMedium,
+                color = Color.White.copy(alpha = 0.72f),
+            )
+        }
+    }
 }
 
 /** Replay's heading, scaled up: the one line each page exists to say. */
