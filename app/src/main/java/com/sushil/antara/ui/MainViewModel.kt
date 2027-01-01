@@ -133,6 +133,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _home = MutableStateFlow<UiState<List<HomeShelf>>>(UiState.Loading)
     val home: StateFlow<UiState<List<HomeShelf>>> = _home.asStateFlow()
 
+    private val _homeHasMore = MutableStateFlow(false)
+
+    /** Whether Home has another page to ask for; without one its scroll has an end. */
+    val homeHasMore: StateFlow<Boolean> = _homeHasMore.asStateFlow()
+
     /**
      * Token for the next page of Home shelves; null once there's nothing
      * more. Declared here rather than by [loadMoreHome] because [init] calls
@@ -140,6 +145,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * declared after [init] would still be null when that runs.
      */
     private var homeContinuation: String? = null
+        set(value) {
+            field = value
+            _homeHasMore.value = value != null
+        }
 
     /** Titles already on screen, so a later page can't repeat a shelf. */
     private val homeSeenTitles = mutableSetOf<String>()
@@ -163,7 +172,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      */
     private val _homeChipFeed = MutableStateFlow<UiState<List<HomeShelf>>>(UiState.Loading)
     val homeChipFeed: StateFlow<UiState<List<HomeShelf>>> = _homeChipFeed.asStateFlow()
+    private val _homeChipHasMore = MutableStateFlow(false)
+    val homeChipHasMore: StateFlow<Boolean> = _homeChipHasMore.asStateFlow()
     private var homeChipContinuation: String? = null
+        set(value) {
+            field = value
+            _homeChipHasMore.value = value != null
+        }
     private val homeChipSeenTitles = mutableSetOf<String>()
     private val _homeChipLoadingMore = MutableStateFlow(false)
     val homeChipLoadingMore: StateFlow<Boolean> = _homeChipLoadingMore.asStateFlow()

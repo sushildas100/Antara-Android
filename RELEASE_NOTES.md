@@ -1,6 +1,7 @@
 ![Antara](https://raw.githubusercontent.com/sushildas100/Antara-Android/main/Banner.png)
 
-- **Happy New Year! The Antara logo now dresses up:** a party hat and fireworks for New Year, kites for Sankranti, diyas for Diwali, and more for Holi, Eid, Ganesh Chaturthi, Independence Day, Christmas and others, on phone and TV. Tap the logo on Home for confetti.
-- **Cleaner About card:** only what you need is there. Licences moved to Settings → Miscellaneous.
+- **A new look for the top of Home:** the sound wave in the Antara logo now runs across the screen to your profile. It moves while a song plays and rests when you pause.
+- **A cassette at the end of Home:** scroll to the very bottom to find the Antara Mix tape. Its reels turn while a song plays.
+- Both stay still if you turn on **Reduce animation**.
 
 **Coming from v1.12.4 or BitChord?** This version installs as a separate app. Back up in the old app, restore the backup in this one, then uninstall the old app.

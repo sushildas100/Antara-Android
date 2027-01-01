@@ -933,6 +933,7 @@ private fun AntaraApp(
         }
     }
     val homeLoadingMore by viewModel.homeLoadingMore.collectAsStateWithLifecycle()
+    val homeHasMore by viewModel.homeHasMore.collectAsStateWithLifecycle()
     val homeChips by viewModel.homeChips.collectAsStateWithLifecycle()
     val selectedHomeChip by viewModel.selectedHomeChip.collectAsStateWithLifecycle()
     // Hiding the chips mid-chip would strand Home on that category with no
@@ -942,6 +943,7 @@ private fun AntaraApp(
     }
     val homeChipFeed by viewModel.homeChipFeed.collectAsStateWithLifecycle()
     val homeChipLoadingMore by viewModel.homeChipLoadingMore.collectAsStateWithLifecycle()
+    val homeChipHasMore by viewModel.homeChipHasMore.collectAsStateWithLifecycle()
     // A chip's feed goes through the same video filter as the whole one.
     val visibleHomeChipFeed = remember(homeChipFeed, hideHomeVideos) {
         val loaded = homeChipFeed as? UiState.Success
@@ -1324,6 +1326,8 @@ private fun AntaraApp(
     // Pull-to-refresh: the drag lives with the feed, but the indicator is the
     // line under the top bar, so the state has to be visible to both.
     val homePull = rememberPullToRefreshState()
+    // The top bar's buttons, for Home's sound wave to run up to. Read only as it draws.
+    val topActionsWidth = remember { mutableIntStateOf(0) }
     val explorePull = rememberPullToRefreshState()
     val libraryPull = rememberPullToRefreshState()
     val mixesPull = rememberPullToRefreshState()
@@ -3739,6 +3743,8 @@ private fun AntaraApp(
                                     contentPadding = listPadding,
                                     onLoadMore = if (selectedHomeChip != null) viewModel::loadMoreHomeChip else viewModel::loadMoreHome,
                                     loadingMore = if (selectedHomeChip != null) homeChipLoadingMore else homeLoadingMore,
+                                    atEnd = if (selectedHomeChip != null) !homeChipHasMore else !homeHasMore,
+                                    topActionsWidth = { topActionsWidth.intValue },
                                     chips = homeChips,
                                     selectedChip = selectedHomeChip,
                                     onChipSelect = if (hideHomeChips) null else { chip ->
@@ -4199,6 +4205,7 @@ private fun AntaraApp(
                         pullFraction = { currentPull?.distanceFraction ?: 0f },
                         // The same step the back gesture takes — see [goBack] —
                         // offered on anything pushed over a tab.
+                        onActionsWidth = { topActionsWidth.intValue = it },
                         onBack = when {
                             route != null || detail != null || selectedMoodGenre != null -> goBack
                             else -> null
