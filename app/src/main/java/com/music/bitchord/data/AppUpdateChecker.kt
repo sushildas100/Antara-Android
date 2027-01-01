@@ -83,13 +83,13 @@ object AppUpdateChecker {
      * releases only through GitHub's redirect for a transferred repo, which
      * lasts as long as no new repo takes that old name.
      */
-    private const val RELEASE_REPO = "TeamBitChord/BitChord"
+    private const val RELEASE_REPO = "sushildas100/Antara-Android"
 
     private fun releasesUrl(repo: String) = "https://api.github.com/repos/$repo/releases"
     private fun latestReleaseUrl(repo: String) = "${releasesUrl(repo)}/latest"
     /** Newest first; how far back the TV app looks for the last release that shipped it. */
     private fun recentReleasesUrl(repo: String) = "${releasesUrl(repo)}?per_page=30"
-    private const val TV_APK_PREFIX = "BitChordTV-"
+    private const val TV_APK_PREFIX = "AntaraTV-"
 
     private val json = Json { ignoreUnknownKeys = true }
 

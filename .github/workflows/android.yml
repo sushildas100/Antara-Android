@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-prod-release:
     runs-on: ubuntu-latest
@@ -20,32 +23,101 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
+    - name: Cache CI fallback signing keystore
+      uses: actions/cache@v4
+      with:
+        path: ~/.android/antara-ci-release.jks
+        key: antara-ci-release-keystore-v1
+
     - name: Setup Secrets (Keystore & local.properties)
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       run: |
         echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}" > local.properties
         echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}" >> local.properties
         echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
         echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties
 
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > bitchord-release.jks
-        {
-          echo "storeFile=bitchord-release.jks"
-          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}"
-          echo "keyAlias=${{ secrets.KEY_ALIAS }}"
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
-        } > keystore.properties
+        if [ -n "$KEYSTORE_BASE64" ]; then
+          echo "$KEYSTORE_BASE64" | base64 -d > antara-release.jks
+          {
+            echo "storeFile=antara-release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+        else
+          mkdir -p ~/.android
+          if [ ! -f ~/.android/antara-ci-release.jks ]; then
+            keytool -genkeypair -v \
+              -keystore ~/.android/antara-ci-release.jks \
+              -alias antara \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass antara-ci-keystore \
+              -keypass antara-ci-keystore \
+              -dname "CN=Antara,O=Antara,C=IN"
+          fi
+          cp ~/.android/antara-ci-release.jks antara-release.jks
+          {
+            echo "storeFile=antara-release.jks"
+            echo "storePassword=antara-ci-keystore"
+            echo "keyAlias=antara"
+            echo "keyPassword=antara-ci-keystore"
+          } > keystore.properties
+        fi
+
+    - name: Compute release version
+      run: |
+        VERSION_CODE=$((48 + ${{ github.run_number }}))
+        VERSION_NAME="1.12.${{ github.run_number }}"
+        echo "ANTARA_VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
+        echo "ANTARA_VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Build Signed Prod Release APK
+    - name: Build Signed Prod Release APKs
       run: ./gradlew assembleProdRelease
 
-    - name: Upload APK Artifact
+    - name: Package release APKs
+      run: |
+        mkdir -p release-apks
+        V="$ANTARA_VERSION_NAME"
+
+        for apk in app/build/outputs/apk/prod/release/*.apk; do
+          base=$(basename "$apk")
+          case "$base" in
+            *universal*) cp "$apk" "release-apks/Antara-v${V}.apk" ;;
+            *arm64-v8a*) cp "$apk" "release-apks/Antara-v${V}_arm64-v8a.apk" ;;
+            *armeabi-v7a*) cp "$apk" "release-apks/Antara-v${V}_armeabi-v7a.apk" ;;
+            *x86_64*) cp "$apk" "release-apks/Antara-v${V}_x86_64.apk" ;;
+          esac
+        done
+
+        for apk in tv/build/outputs/apk/prod/release/*.apk; do
+          base=$(basename "$apk")
+          case "$base" in
+            *universal*) cp "$apk" "release-apks/AntaraTV-v${V}.apk" ;;
+            *arm64-v8a*) cp "$apk" "release-apks/AntaraTV-v${V}_arm64-v8a.apk" ;;
+            *armeabi-v7a*) cp "$apk" "release-apks/AntaraTV-v${V}_armeabi-v7a.apk" ;;
+            *x86_64*) cp "$apk" "release-apks/AntaraTV-v${V}_x86_64.apk" ;;
+          esac
+        done
+
+        for apk in wearos/build/outputs/apk/prod/release/*.apk; do
+          cp "$apk" "release-apks/AntaraWear-v${V}.apk"
+        done
+
+        ls -lh release-apks/
+
+    - name: Upload Phone APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: bitchord-prod-release-signed
-        path: app/build/outputs/apk/prod/release/*.apk
+        name: antara-prod-release-signed
+        path: release-apks/Antara-v*.apk
 
     # Built by the same assembleProdRelease, with the same key. The watch app
     # only pairs with a phone app signed by the same key, so a prod watch APK
@@ -53,14 +125,28 @@ jobs:
     - name: Upload Wear OS APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: bitchord-wear-prod-release-signed
-        path: wearos/build/outputs/apk/prod/release/*.apk
+        name: antara-wear-prod-release-signed
+        path: release-apks/AntaraWear-v*.apk
 
     # The same assembleProdRelease builds the TV app too, with the same key, so
     # release TV APKs come from this run instead of a local machine.
     - name: Upload Android TV APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: bitchord-tv-prod-release-signed
-        path: tv/build/outputs/apk/prod/release/*.apk
+        name: antara-tv-prod-release-signed
+        path: release-apks/AntaraTV-v*.apk
         if-no-files-found: error
+
+    - name: Publish GitHub Release
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: v${{ env.ANTARA_VERSION_NAME }}
+        name: Antara v${{ env.ANTARA_VERSION_NAME }}
+        body: |
+          Automated Antara Android release for commit ${{ github.sha }}.
+
+          **Phone:** Download `Antara-v${{ env.ANTARA_VERSION_NAME }}_arm64-v8a.apk` (most modern phones) or `Antara-v${{ env.ANTARA_VERSION_NAME }}.apk` (universal).
+          **Android TV:** Download `AntaraTV-v${{ env.ANTARA_VERSION_NAME }}.apk`.
+          **Wear OS:** Download `AntaraWear-v${{ env.ANTARA_VERSION_NAME }}.apk`.
+        files: release-apks/*.apk
+        make_latest: true

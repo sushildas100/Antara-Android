@@ -41,8 +41,10 @@ buildscript {
  * No "v" in the name — the in-app updater reads it as a number; the "v" is the
  * release tag's alone.
  */
-extra["bitchordVersionCode"] = 48
-extra["bitchordVersionName"] = "1.12"
+extra["bitchordVersionCode"] =
+    System.getenv("ANTARA_VERSION_CODE")?.toIntOrNull() ?: 48
+extra["bitchordVersionName"] =
+    System.getenv("ANTARA_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "1.12"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
