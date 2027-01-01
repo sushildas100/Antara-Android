@@ -113,7 +113,9 @@ jobs:
         path: release-apks/AntaraTV-v*.apk
         if-no-files-found: error
 
+    # Started by hand on another branch, this is a signed test build only.
     - name: Publish GitHub Release
+      if: github.ref == 'refs/heads/main'
       uses: softprops/action-gh-release@v2
       with:
         tag_name: v${{ env.ANTARA_VERSION_NAME }}
