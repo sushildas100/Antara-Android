@@ -192,7 +192,7 @@
     <string name="widget_previous">Previous</string>
     <string name="widget_artwork">Album art</string>
     <string name="widget_nothing_played">Nothing played yet</string>
-    <string name="widget_open_bitchord">Open Antara</string>
+    <string name="widget_open_antara">Open Antara</string>
     <string name="widget_preview_title">Song title</string>
     <string name="widget_preview_artist">Artist</string>
     <string name="widget_pill_label">Now playing 4×1</string>
@@ -614,7 +614,7 @@
     <string name="shared_link">Shared link</string>
     <string name="opened_file">Opened file</string>
     <string name="radio_started">%1$s radio started</string>
-    <string name="saved_to_bitchord_folder">Saved to Music/Antara</string>
+    <string name="saved_to_antara_folder">Saved to Music/Antara</string>
     <string name="nothing_downloading">Nothing downloading</string>
     <string name="nothing_to_explore">Nothing to explore right now</string>
     <string name="no_youtube_music_results">No results from YouTube Music</string>
@@ -1031,7 +1031,7 @@
     </plurals>
     <string name="no_local_albums">Nothing here belongs to an album or playlist yet. Download a complete album or playlist and it will appear here.</string>
     <string name="play_your_replay">Play your Replay</string>
-    <string name="counted_on_device_with_bitchord">Counted on this device with Antara</string>
+    <string name="counted_on_device_with_antara">Counted on this device with Antara</string>
     <string name="this_month">This month</string>
     <string name="replay_this_week">This week</string>
     <string name="replay_period_weekly">Weekly</string>
@@ -1393,7 +1393,8 @@
     <string name="about_source_code">Source code</string>
     <string name="about_developer">Developer</string>
     <string name="about_whats_new">What’s new</string>
-    <string name="about_credit">Free software under the GNU GPL v3. Based on BitChord by Kushagra Singh and contributors.</string>
+    <string name="about_licences">Licences</string>
+    <string name="about_licences_body">Antara © 2027 Sushil Kumar Das.\n\nContains code © 2026 Kushagra Singh and the BitChord contributors.\n\nFree software under the GNU General Public License v3, with no warranty. You may share and change it under that licence. The source code and full notices are on GitHub.</string>
     <string name="onboarding_title">Millions of songs, stream on Antara</string>
     <string name="onboarding_name_prompt">What should we call you?</string>
     <string name="onboarding_name_hint">Your name</string>
@@ -1413,7 +1414,7 @@
     <string name="song_info_unavailable">Not available</string>
     <string name="song_info_error">Some information could not be loaded.</string>
     <string name="song_info_retry">Retry</string>
-    <!-- Settings: BitChord for Wear OS -->
+    <!-- Settings: Antara for Wear OS -->
     <string name="wear_os_section">Antara for Wear OS</string>
     <string name="wear_os_page_title">Wear OS</string>
     <string name="wear_os_your_watches">Your watches</string>
@@ -1630,7 +1631,7 @@
     <string name="source_proxy_test">Test this source\'s proxy</string>
     <string name="auto_play_on_bluetooth_connection">Auto-play on Bluetooth connection</string>
     <string name="auto_play_on_bluetooth_connection_subtitle">Resumes playback when Bluetooth headphones or a speaker connect, unless you paused it yourself</string>
-    <!-- BitChord Connect: the desktop app on the same network -->
+    <!-- Antara Connect: the desktop app on the same network -->
     <string name="connect_track_not_portable">This track can\'t play on %1$s</string>
     <string name="connect_now_playing_here">Playing here, from %1$s</string>
     <string name="connect_pair_title">Pair with %1$s?</string>

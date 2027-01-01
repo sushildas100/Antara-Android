@@ -8,9 +8,9 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/KabirSinghBhatia/BitChord/backend/clock"
-	"github.com/KabirSinghBhatia/BitChord/backend/codes"
-	"github.com/KabirSinghBhatia/BitChord/backend/config"
+	"github.com/sushildas100/Antara-Android/backend/clock"
+	"github.com/sushildas100/Antara-Android/backend/codes"
+	"github.com/sushildas100/Antara-Android/backend/config"
 )
 
 // PartyError represents an error with an HTTP status code and wire error code.

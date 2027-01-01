@@ -1,4 +1,4 @@
-module github.com/KabirSinghBhatia/BitChord/backend
+module github.com/sushildas100/Antara-Android/backend
 
 go 1.27.0
 

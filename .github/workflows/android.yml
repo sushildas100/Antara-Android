@@ -23,12 +23,6 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Cache CI fallback signing keystore
-      uses: actions/cache@v4
-      with:
-        path: ~/.android/antara-ci-release.jks
-        key: antara-ci-release-keystore-v1
-
     - name: Setup Secrets (Keystore & local.properties)
       env:
         KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -41,33 +35,15 @@ jobs:
         echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
         echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties
 
-        if [ -n "$KEYSTORE_BASE64" ]; then
-          echo "$KEYSTORE_BASE64" | base64 -d > antara-release.jks
-          {
-            echo "storeFile=antara-release.jks"
-            echo "storePassword=$KEYSTORE_PASSWORD"
-            echo "keyAlias=$KEY_ALIAS"
-            echo "keyPassword=$KEY_PASSWORD"
-          } > keystore.properties
-        else
-          mkdir -p ~/.android
-          if [ ! -f ~/.android/antara-ci-release.jks ]; then
-            keytool -genkeypair -v \
-              -keystore ~/.android/antara-ci-release.jks \
-              -alias antara \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass antara-ci-keystore \
-              -keypass antara-ci-keystore \
-              -dname "CN=Antara,O=Antara,C=IN"
-          fi
-          cp ~/.android/antara-ci-release.jks antara-release.jks
-          {
-            echo "storeFile=antara-release.jks"
-            echo "storePassword=antara-ci-keystore"
-            echo "keyAlias=antara"
-            echo "keyPassword=antara-ci-keystore"
-          } > keystore.properties
-        fi
+        # Every release must carry the same key, or nobody can update over it.
+        [ -n "$KEYSTORE_BASE64" ] || { echo "::error::The KEYSTORE_BASE64 secret is missing"; exit 1; }
+        echo "$KEYSTORE_BASE64" | base64 -d > antara-release.jks
+        {
+          echo "storeFile=antara-release.jks"
+          echo "storePassword=$KEYSTORE_PASSWORD"
+          echo "keyAlias=$KEY_ALIAS"
+          echo "keyPassword=$KEY_PASSWORD"
+        } > keystore.properties
 
     - name: Compute release version
       run: |

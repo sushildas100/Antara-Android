@@ -41,9 +41,9 @@ buildscript {
  * No "v" in the name — the in-app updater reads it as a number; the "v" is the
  * release tag's alone.
  */
-extra["bitchordVersionCode"] =
+extra["antaraVersionCode"] =
     System.getenv("ANTARA_VERSION_CODE")?.toIntOrNull() ?: 48
-extra["bitchordVersionName"] =
+extra["antaraVersionName"] =
     System.getenv("ANTARA_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "1.12"
 
 /*
@@ -65,7 +65,7 @@ extra["bitchordVersionName"] =
  * the phone compares the watch's installed APK with the one it carries, so a
  * beta watch app shows "Update available" as soon as the phone has the release.
  */
-extra["bitchordBetaSuffix"] = ""
+extra["antaraBetaSuffix"] = ""
 
 plugins {
     id("com.android.application") version "8.10.1" apply false
