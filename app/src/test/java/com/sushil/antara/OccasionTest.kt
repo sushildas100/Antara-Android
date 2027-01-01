@@ -56,10 +56,12 @@ class OccasionTest {
 
     @Test
     fun everyOccasionIsWornEveryYearToTheEndOfTheList() {
+        // The two a lunar festival falls right across, and takes the place of.
+        val covered = mapOf(2027 to Occasion.HALLOWEEN, 2031 to Occasion.REPUBLIC_DAY)
         for (year in 2027..2031) {
             val first = LocalDate.of(year, 1, 1)
             val worn = (0L until first.lengthOfYear()).mapNotNull { Occasion.on(first.plusDays(it)) }.toSet()
-            assertEquals("year $year", Occasion.entries.toSet(), worn)
+            assertEquals("year $year", Occasion.entries.toSet() - setOfNotNull(covered[year]), worn)
         }
     }
 
