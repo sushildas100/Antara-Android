@@ -380,6 +380,7 @@ fun SettingsScreen(
     var importStatus by remember { mutableStateOf<String?>(null) }
     var confirmImport by remember { mutableStateOf(false) }
     var confirmClearSongCache by remember { mutableStateOf(false) }
+    var showLicences by remember { mutableStateOf(false) }
     var confirmDeleteAutomixModel by remember { mutableStateOf(false) }
     var showPerformanceWarning by remember { mutableStateOf(false) }
     var showPerformanceConfirmation by remember { mutableStateOf(false) }
@@ -2366,6 +2367,14 @@ fun SettingsScreen(
                     }
                 }
             }
+            val licencesTitle = stringResource(R.string.about_licences)
+            row(licencesTitle, "license", "notice", "copyright", "open source") {
+                SettingsRow(
+                    icon = SfIcons.Info,
+                    title = licencesTitle,
+                    onClick = { showLicences = true },
+                )
+            }
         }
 
         if (shows(SettingsCategory.LANGUAGE)) SearchableSettingsGroup(search, header = stringResource(R.string.language)) {
@@ -2394,6 +2403,8 @@ fun SettingsScreen(
             AntaraAboutCard(version)
         }
     }
+
+    if (showLicences) LicencesDialog(onDismiss = { showLicences = false })
 
     // Everything in the Cached songs folder goes with it, so say so first.
     if (confirmClearSongCache) {

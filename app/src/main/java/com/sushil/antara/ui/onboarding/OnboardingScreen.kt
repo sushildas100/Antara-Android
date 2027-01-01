@@ -69,6 +69,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sushil.antara.ui.components.FestiveArt
+import com.sushil.antara.ui.components.rememberOccasion
 import com.sushil.antara.R
 import com.sushil.antara.sharedui.resources.Res
 import com.sushil.antara.sharedui.resources.ic_google_g
@@ -299,11 +301,14 @@ private fun ColumnScope.ConnectPage(
 @Composable
 private fun BrandHeader() {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Image(
-            painter = painterResource(Res.drawable.ic_logo),
-            contentDescription = null,
-            modifier = Modifier.size(width = 72.dp, height = 47.dp),
-        )
+        Box {
+            Image(
+                painter = painterResource(Res.drawable.ic_logo),
+                contentDescription = null,
+                modifier = Modifier.size(width = 72.dp, height = 47.dp),
+            )
+            rememberOccasion()?.let { FestiveArt(it, 47.dp, Modifier.matchParentSize()) }
+        }
         Spacer(Modifier.width(14.dp))
         Column {
             Text(

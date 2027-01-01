@@ -1747,7 +1747,6 @@
     <string name="connect_download_pc_subtitle">桌面应用，在 GitHub 上免费获取</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_developed_by">由 %1$s 开发</string>
-    <string name="about_source_code">源代码</string>
     <string name="about_developer">开发者</string>
     <string name="about_whats_new">新功能</string>
     <string name="about_licences">许可证</string>

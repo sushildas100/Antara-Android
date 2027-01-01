@@ -1748,7 +1748,6 @@
     <string name="connect_download_pc_subtitle">デスクトップアプリ（GitHubで無料）</string>
     <string name="about_version">バージョン %1$s</string>
     <string name="about_developed_by">開発者：%1$s</string>
-    <string name="about_source_code">ソースコード</string>
     <string name="about_developer">開発者</string>
     <string name="about_whats_new">新機能</string>
     <string name="about_licences">ライセンス</string>
