@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -38,7 +37,6 @@ import com.sushil.antara.playback.playSongs
 import com.sushil.antara.ui.MainViewModel
 import com.sushil.antara.ui.components.HOME_SCENE_HEIGHT
 import com.sushil.antara.ui.components.HomeScene
-import com.sushil.antara.ui.screens.LocalArtworkMotion
 import com.sushil.antara.ui.tv.components.TvActivityIndicator
 import com.sushil.antara.ui.tv.components.TvCard
 import com.sushil.antara.ui.tv.components.TvChromeScrollEffect
@@ -60,9 +58,6 @@ fun TvHomeScreen(
     onNavigateToDetail: (browseId: String, title: String, subtitle: String, thumbnailUrl: String?, type: BrowseType) -> Unit,
     onNavigateToNowPlaying: () -> Unit,
     modifier: Modifier = Modifier,
-    isPlaying: Boolean = false,
-    /** Off while the player or a pushed page is over this one, which then holds still. */
-    inView: Boolean = true,
 ) {
     val homeState by viewModel.home.collectAsState()
     val loadingMore by viewModel.homeLoadingMore.collectAsState()
@@ -86,7 +81,7 @@ fun TvHomeScreen(
             } else {
                 TvShelfFeed(
                     shelves = state.data,
-                    backdrop = { listState -> TvHomeScene(listState, isPlaying, inView) },
+                    backdrop = { listState -> TvHomeScene(listState) },
                     loadingMore = loadingMore,
                     onNearEnd = { viewModel.loadMoreHome() },
                     onPlaySong = { song ->
@@ -115,29 +110,25 @@ fun TvHomeScreen(
 
 /**
  * [HomeScene] behind the tab bar and the first shelf. It stands higher than on
- * the phone, so that the hills behind the shelf's title are the dark near ones,
- * and has its sun clear of the tab bar. It leaves with the bar as the page scrolls.
+ * the phone, so that the shelf's title is over the dark water, and has its sun
+ * clear of the tab bar. It leaves with the bar as the page scrolls.
  */
 @Composable
-private fun TvHomeScene(listState: LazyListState, isPlaying: Boolean, inView: Boolean) {
+private fun TvHomeScene(listState: LazyListState) {
     val chrome = LocalTvChrome.current
     val shown by animateFloatAsState(if (chrome.contentScrolled) 0f else 1f, tween(260), label = "homeScene")
-    val moving by remember { derivedStateOf { shown > 0f } }
-    CompositionLocalProvider(LocalArtworkMotion provides (inView && moving)) {
-        HomeScene(
-            isPlaying = isPlaying,
-            dark = true,
-            sunAt = 0.8f,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(HOME_SCENE_HEIGHT)
-                .graphicsLayer {
-                    alpha = shown
-                    val scrolled = if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else 0
-                    translationY = -TV_SCENE_LIFT.toPx() - scrolled
-                },
-        )
-    }
+    HomeScene(
+        dark = true,
+        lean = 0.25f,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(HOME_SCENE_HEIGHT)
+            .graphicsLayer {
+                alpha = shown
+                val scrolled = if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else 0
+                translationY = -TV_SCENE_LIFT.toPx() - scrolled
+            },
+    )
 }
 
 private val TV_SCENE_LIFT = 24.dp

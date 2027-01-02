@@ -264,7 +264,7 @@ fun HomeScreen(
             if (title != null) {
                 item {
                     HomeTitle(
-                        title, replayYear, occasion, onMarkTap, isPlaying,
+                        title, replayYear, occasion, onMarkTap,
                         topInset = headingTop,
                         sceneAlpha = { headingInView(listState) },
                     )
@@ -732,7 +732,6 @@ private fun HomeTitle(
     occasion: Occasion? = null,
     /** A tap on the mark while it is dressed up. */
     onMarkTap: () -> Unit = {},
-    isPlaying: Boolean = false,
     /** How far down the screen this item starts. */
     topInset: Dp,
     /** How much of the scene is left as the page scrolls, asked while drawing. */
@@ -747,10 +746,9 @@ private fun HomeTitle(
     val topPadding = if (occasion != null) markHeight * FESTIVE_RISE + 4.dp else 8.dp
     Box(modifier) {
     HomeScene(
-        isPlaying = isPlaying,
         dark = MaterialTheme.colorScheme.background.luminance() < 0.5f,
-        // Its foot is a set way below the mark, so the hills are behind the
-        // mark on every screen, and what is left above them is sky.
+        // Its foot is a set way below the mark, so the river bank is behind the
+        // mark on every screen, and what is left above it is sky.
         modifier = Modifier
             .reachingUp(topInset, topInset + topPadding + markHeight + SCENE_BELOW_MARK)
             .graphicsLayer { alpha = sceneAlpha() },

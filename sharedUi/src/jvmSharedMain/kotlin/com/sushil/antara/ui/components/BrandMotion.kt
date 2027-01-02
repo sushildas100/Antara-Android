@@ -42,13 +42,9 @@ internal fun rememberMotionSeconds(running: Boolean): FloatState {
     return seconds
 }
 
-/** Whether the brand's own art may move at all: the page is in view, and motion is wanted. */
+/** Whether the brand's own art may move: a song is playing, the page is in view, and motion is wanted. */
 @Composable
-internal fun rememberArtMotion(): Boolean {
+internal fun rememberBrandMotion(isPlaying: Boolean): Boolean {
     val reduced by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
-    return LocalArtworkMotion.current && !reduced
+    return isPlaying && LocalArtworkMotion.current && !reduced
 }
-
-/** Whether what turns with the music may turn: [rememberArtMotion], and a song is playing. */
-@Composable
-internal fun rememberBrandMotion(isPlaying: Boolean): Boolean = rememberArtMotion() && isPlaying
