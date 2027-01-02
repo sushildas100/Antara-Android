@@ -211,8 +211,10 @@ private fun headString(width: Float, markFoot: Float): StringRun {
     val y = markFoot - 106.5f
     fun before(x: Float) = x * (120f + half) / 120f
     fun after(x: Float) = x + half + (x - 218f) / 112f * half
+    // Into the loop the string keeps its slope however far the page stretches it: a kink shows otherwise.
+    val lean = 32f + (half / 12f).coerceIn(-2f, 14f)
     return StringRun(-OUT, y + 54f, lit = 1f, over = 3, crossing = 0.73f)
-        .to(before(40f), y + 31f, before(88f), y + 46f, 120f + half, y + 79f)
+        .to(before(40f), y + 31f, 120f + half - lean, y + 79f - lean * 1.05f, 120f + half, y + 79f)
         .to(134f + half, y + 94f, 145f + half, y + 105f, 163f + half, y + 105f)
         .to(202f + half, y + 103f, 216f + half, y + 50f, 188f + half, y + 50f)
         .to(161f + half, y + 50f, 166f + half, y + 106f, 218f + half, y + 108f)
@@ -224,7 +226,7 @@ private fun tvHeadString(width: Float): StringRun {
     fun x(x: Float) = 20f + x * 0.86f
     fun y(y: Float) = 61f - (108f - y) * 0.86f
     return StringRun(-OUT, y(54f), lit = 1f, over = 3, crossing = 0.73f)
-        .to(x(30f), y(36f), x(92f), y(44f), x(120f), y(79f))
+        .to(x(30f), y(36f), x(88f), y(45f), x(120f), y(79f))
         .to(x(134f), y(94f), x(145f), y(105f), x(163f), y(105f))
         .to(x(202f), y(103f), x(216f), y(50f), x(188f), y(50f))
         .to(x(161f), y(50f), x(166f), y(106f), x(218f), y(108f))
