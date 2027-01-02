@@ -34,22 +34,36 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sign
 
+/** How much of a pull the content follows at first. */
 private const val rubberBandConstant = 0.55f
+
+/** The most of its container the content can ever be pulled out of place. */
+private const val stretchLimit = 0.14f
+
+/** Pulls longer than this many times that limit add nothing, so that none has to be undone. */
+private const val longestPull = 6f
 private const val fallbackContainerPx = 2_000f
 private const val maxBounceVelocity = 10_000f
 private const val highVelocityThreshold = 5_000f
 private const val normalBounceStiffness = 247f
 private const val fastBounceStiffness = 130f
 
+private fun stretchRoom(containerPx: Float): Float =
+    (containerPx.takeIf { it > 0f } ?: fallbackContainerPx) * stretchLimit
+
 /**
- * Converts raw pull distance to UIKit's self-limiting rubber-band curve.
+ * Converts raw pull distance to UIKit's self-limiting rubber-band curve, held
+ * to a small part of the container: the end of a page gives a little and no more.
  */
-private fun rubberBand(rawDistance: Float, containerPx: Float): Float {
-    val dimension = containerPx.takeIf { it > 0f } ?: fallbackContainerPx
-    val distance = abs(rawDistance)
-    val banded = (1f - 1f / (distance * rubberBandConstant / dimension + 1f)) *
-        dimension / rubberBandConstant
-    return banded * sign(rawDistance)
+internal fun rubberBand(rawDistance: Float, containerPx: Float): Float {
+    val room = stretchRoom(containerPx)
+    return (1f - 1f / (abs(rawDistance) * rubberBandConstant / room + 1f)) * room * sign(rawDistance)
+}
+
+/** The pull [rawDistance] comes to, for as much of it as still moves the content. */
+internal fun heldPull(rawDistance: Float, containerPx: Float): Float {
+    val longest = stretchRoom(containerPx) * longestPull
+    return rawDistance.coerceIn(-longest, longest)
 }
 
 /**
@@ -94,11 +108,11 @@ private class IosOverscrollEffect : OverscrollEffect {
         var stretchedY = 0f
         if (source == NestedScrollSource.UserInput) {
             if (leftover.x != 0f) {
-                rawPullX.floatValue += leftover.x
+                rawPullX.floatValue = heldPull(rawPullX.floatValue + leftover.x, containerWidthPx)
                 stretchedX = leftover.x
             }
             if (leftover.y != 0f) {
-                rawPullY.floatValue += leftover.y
+                rawPullY.floatValue = heldPull(rawPullY.floatValue + leftover.y, containerHeightPx)
                 stretchedY = leftover.y
             }
         }
