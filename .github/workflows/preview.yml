@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { java-version: '17', distribution: temurin }
       - uses: gradle/actions/setup-gradle@v4
-      - run: touch local.properties && chmod +x gradlew && ./gradlew :sharedUi:jvmTest --tests '*AccountPreview*' --continue
+      - run: touch local.properties && chmod +x gradlew && ./gradlew :sharedUi:jvmTest --tests '*HomePreview*' --continue
       - if: always()
         uses: actions/upload-artifact@v4
         with:

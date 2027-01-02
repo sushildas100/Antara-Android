@@ -146,7 +146,7 @@ private fun colors(vararg argb: Long): List<Color> = argb.map { Color(it) }
 @Composable
 fun rememberOccasion(): Occasion? {
     val today = LocalDate.now()
-    return remember(today) { Occasion.on(today) }
+    return remember(today) { if (previewPlain) null else Occasion.on(today) }
 }
 
 /** ic_logo's viewport, 730 x 484, which the art is drawn around. */
@@ -208,3 +208,5 @@ fun FestiveTileArt(occasion: Occasion, tile: Dp, modifier: Modifier = Modifier) 
         modifier = modifier.offset(tile / 2 - unit * 365f, tile * 0.057f - unit * 10f),
     )
 }
+
+var previewPlain = false

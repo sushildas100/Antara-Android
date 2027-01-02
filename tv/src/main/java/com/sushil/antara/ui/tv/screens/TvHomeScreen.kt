@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.media3.session.MediaController
 import com.sushil.antara.data.model.BrowseType
@@ -38,9 +37,6 @@ import com.sushil.antara.data.model.Song
 import com.sushil.antara.data.model.UiState
 import com.sushil.antara.playback.playSongs
 import com.sushil.antara.ui.MainViewModel
-import com.sushil.antara.ui.components.ProvideHomeStrings
-import com.sushil.antara.ui.components.TV_WEIGHT
-import com.sushil.antara.ui.components.homeStrings
 import com.sushil.antara.ui.components.tvHeadString
 import com.sushil.antara.ui.tv.components.TvActivityIndicator
 import com.sushil.antara.ui.tv.components.TvCard
@@ -84,22 +80,20 @@ fun TvHomeScreen(
                     modifier = modifier,
                 )
             } else {
-                ProvideHomeStrings(Color.Black) {
-                    TvShelfFeed(
-                        shelves = state.data,
-                        backdrop = { listState -> TvHomeString(listState) },
-                        loadingMore = loadingMore,
-                        onNearEnd = { viewModel.loadMoreHome() },
-                        onPlaySong = { song ->
-                            scope.launch { mediaController?.playSongs(listOf(song), 0) }
-                            onNavigateToNowPlaying()
-                        },
-                        onSongMenu = { menuSong = it },
-                        onNavigateToDetail = onNavigateToDetail,
-                        picksFirst = true,
-                        modifier = modifier,
-                    )
-                }
+                TvShelfFeed(
+                    shelves = state.data,
+                    backdrop = { listState -> TvHomeString(listState) },
+                    loadingMore = loadingMore,
+                    onNearEnd = { viewModel.loadMoreHome() },
+                    onPlaySong = { song ->
+                        scope.launch { mediaController?.playSongs(listOf(song), 0) }
+                        onNavigateToNowPlaying()
+                    },
+                    onSongMenu = { menuSong = it },
+                    onNavigateToDetail = onNavigateToDetail,
+                    picksFirst = true,
+                    modifier = modifier,
+                )
             }
         }
     }
@@ -116,8 +110,8 @@ fun TvHomeScreen(
 }
 
 /**
- * The loop of tape across the top, behind the tab bar: the phone's, whose ends
- * come down behind the shelves. It leaves with the bar as the page scrolls.
+ * The loop of tape across the top, behind the tab bar, as on the phone. It
+ * leaves with the bar as the page scrolls.
  */
 @Composable
 private fun TvHomeString(listState: LazyListState) {
@@ -135,19 +129,6 @@ private fun TvHomeString(listState: LazyListState) {
             .tvHeadString(Color.Black),
     )
 }
-
-/** The strings behind a shelf of cards [card] wide. Draws nothing outside Home. */
-@Composable
-private fun Modifier.tvStrings(card: Dp, named: Boolean): Modifier = homeStrings(
-    card = card,
-    gap = TvDimensions.CardSpacing,
-    art = card.takeIf { named },
-    gutter = TvDimensions.SafeMarginHorizontal,
-    top = TvDimensions.RowTop,
-    bottom = TvDimensions.RowBottom,
-    drop = 12.dp,
-    weight = TV_WEIGHT,
-)
 
 /** Placeholder shelves while a feed loads. */
 @Composable
@@ -232,7 +213,6 @@ internal fun TvShelfFeed(
                     subtitle = shelf.subtitle.takeIf { it.isNotBlank() },
                     items = shelf.items,
                     key = { it.itemKey() },
-                    rowModifier = Modifier.tvStrings(card = 163.dp, named = false),
                 ) { item ->
                     TvCard(
                         title = item.title,
@@ -248,7 +228,6 @@ internal fun TvShelfFeed(
                     subtitle = shelf.subtitle.takeIf { it.isNotBlank() },
                     items = shelf.items,
                     key = { it.itemKey() },
-                    rowModifier = Modifier.tvStrings(card = 120.dp, named = true),
                 ) { item ->
                     TvLockup(
                         title = item.title,
@@ -264,7 +243,6 @@ internal fun TvShelfFeed(
                     subtitle = shelf.subtitle.takeIf { it.isNotBlank() },
                     items = shelf.items,
                     key = { it.itemKey() },
-                    rowModifier = Modifier.tvStrings(card = 131.dp, named = true),
                 ) { item ->
                     TvLockup(
                         title = item.title,
