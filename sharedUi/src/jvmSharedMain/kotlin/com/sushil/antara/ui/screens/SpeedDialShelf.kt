@@ -41,7 +41,6 @@ import com.sushil.antara.ui.components.SearchPlayingBars
 import com.sushil.antara.ui.components.SectionHeaderSkeleton
 import com.sushil.antara.ui.components.ShimmerBox
 import com.sushil.antara.ui.components.ShelfRow
-import com.sushil.antara.ui.components.homeStrings
 import com.sushil.antara.ui.components.contextClick
 import com.sushil.antara.ui.components.longPressMenuClickable
 import com.sushil.antara.ui.components.thumbnailBorder
@@ -129,7 +128,6 @@ internal fun SpeedDialShelf(
             ShelfRow(
                 contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
                 horizontalArrangement = Arrangement.spacedBy(SPEED_DIAL_GAP),
-                modifier = Modifier.homeStrings(card = tile, gap = SPEED_DIAL_GAP),
             ) {
                 items(columns, contentType = { "speed-dial-column" }) { column ->
                     Column(verticalArrangement = Arrangement.spacedBy(SPEED_DIAL_GAP)) {

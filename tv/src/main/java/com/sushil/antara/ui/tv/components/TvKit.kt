@@ -288,8 +288,8 @@ fun <T> TvRow(
     leading: Dp = TvDimensions.SafeMarginHorizontal,
     trailing: Dp = TvDimensions.SafeMarginHorizontal,
     spacing: Dp = TvDimensions.CardSpacing,
-    top: Dp = TvDimensions.RowTop,
-    bottom: Dp = TvDimensions.RowBottom,
+    top: Dp = 11.dp,
+    bottom: Dp = 14.dp,
     contentType: (T) -> Any? = { null },
     itemContent: @Composable (index: Int, item: T) -> Unit,
 ) {
@@ -538,8 +538,6 @@ fun <T> TvShelf(
     spacing: Dp = TvDimensions.CardSpacing,
     contentType: (T) -> Any? = { null },
     trailing: (@Composable RowScope.() -> Unit)? = null,
-    /** For the run of cards alone, without the heading: what is drawn behind them. */
-    rowModifier: Modifier = Modifier,
     itemContent: @Composable (T) -> Unit,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -547,7 +545,6 @@ fun <T> TvShelf(
         TvRow(
             items = items,
             key = key,
-            modifier = rowModifier,
             spacing = spacing,
             contentType = contentType,
         ) { _, item ->
