@@ -61,13 +61,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -104,8 +100,10 @@ import com.sushil.antara.ui.components.PullToRefresh
 import com.sushil.antara.ui.components.SignInBanner
 import com.sushil.antara.ui.components.Snowfall
 import com.sushil.antara.ui.components.HomeEnding
-import com.sushil.antara.ui.components.HOME_SCENE_HEIGHT
-import com.sushil.antara.ui.components.HomeScene
+import com.sushil.antara.ui.components.LocalHomeStrings
+import com.sushil.antara.ui.components.homeHeadString
+import com.sushil.antara.ui.components.homeStrings
+import com.sushil.antara.ui.components.overStrings
 import com.sushil.antara.ui.components.feedMoreSkeleton
 import com.sushil.antara.ui.components.feedSkeleton
 import com.sushil.antara.ui.components.recentlyPlayedSkeleton
@@ -234,6 +232,7 @@ fun HomeScreen(
     CompositionLocalProvider(
         LocalArtworkMotion provides (artworkMotion && feedReady),
         LocalArtworkImages provides feedReady,
+        LocalHomeStrings provides MaterialTheme.colorScheme.background,
     ) {
     // The loops also hold still while the feed is being scrolled — see
     // LocalArtworkScrolling for why that is asked rather than provided.
@@ -263,11 +262,7 @@ fun HomeScreen(
         ) {
             if (title != null) {
                 item {
-                    HomeTitle(
-                        title, replayYear, occasion, onMarkTap, isPlaying,
-                        topInset = headingTop,
-                        sceneAlpha = { headingInView(listState) },
-                    )
+                    HomeTitle(title, replayYear, occasion, onMarkTap)
                 }
             }
             if (!signedIn && onSignIn != null) {
@@ -720,9 +715,8 @@ fun CompactTrackRow(
  * font size rather than a fixed dp, so the two keep their proportion under the
  * system font scale.
  *
- * Behind it, from the top of the screen down to the row under it, is
- * [HomeScene]. It belongs to this item so that it scrolls with the page to the
- * pixel, and draws outside it, under the rows that follow.
+ * Across it runs a loop of the tape that comes down the rest of the page: see
+ * [homeHeadString].
  */
 @Composable
 private fun HomeTitle(
@@ -732,11 +726,6 @@ private fun HomeTitle(
     occasion: Occasion? = null,
     /** A tap on the mark while it is dressed up. */
     onMarkTap: () -> Unit = {},
-    isPlaying: Boolean = false,
-    /** How far down the screen this item starts. */
-    topInset: Dp,
-    /** How much of the scene is left as the page scrolls, asked while drawing. */
-    sceneAlpha: () -> Float,
     modifier: Modifier = Modifier,
 ) {
     val style = MaterialTheme.typography.displayLarge
@@ -745,17 +734,12 @@ private fun HomeTitle(
     // heading makes room for what rises above it.
     val markHeight = if (occasion != null) logoHeight * FESTIVE_SCALE else logoHeight
     val topPadding = if (occasion != null) markHeight * FESTIVE_RISE + 4.dp else 8.dp
-    Box(modifier) {
-    HomeScene(
-        isPlaying = isPlaying,
-        dark = MaterialTheme.colorScheme.background.luminance() < 0.5f,
-        // Its foot is a set way below the mark, so the hills are behind the
-        // mark on every screen, and what is left above them is sky.
-        modifier = Modifier
-            .reachingUp(topInset, topInset + topPadding + markHeight + SCENE_BELOW_MARK)
-            .graphicsLayer { alpha = sceneAlpha() },
-    )
-    Column(modifier = Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = topPadding, bottom = 8.dp)) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .homeHeadString(markFoot = topPadding + markHeight)
+            .padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = topPadding, bottom = 8.dp),
+    ) {
         // The wordmark, and the year story's button right after it when there
         // is a year to tell. Sized off the wordmark so the two keep their
         // proportion under the system font scale.
@@ -817,24 +801,6 @@ private fun HomeTitle(
         //     color = MaterialTheme.colorScheme.onBackground,
         // )
     }
-    }
-}
-
-/** How far the scene goes on below the mark: past the chips, which its last trace lies under. */
-private val SCENE_BELOW_MARK = 79.5.dp
-
-/** Full width and [height] tall from [inset] above its place, taking up no room there. */
-private fun Modifier.reachingUp(inset: Dp, height: Dp): Modifier = layout { measurable, constraints ->
-    val tall = height.coerceAtLeast(HOME_SCENE_HEIGHT * 0.75f).roundToPx()
-    val scene = measurable.measure(Constraints.fixed(constraints.maxWidth, tall))
-    layout(constraints.maxWidth, 0) { scene.place(0, height.roundToPx() - tall - inset.roundToPx()) }
-}
-
-/** 1 with the page at its top, falling to 0 as its heading leaves the screen. */
-private fun headingInView(state: LazyListState): Float {
-    val layout = state.layoutInfo
-    val heading = layout.visibleItemsInfo.firstOrNull { it.index == 0 } ?: return 0f
-    return (1f + heading.offset.toFloat() / (heading.size + layout.beforeContentPadding)).coerceIn(0f, 1f)
 }
 
 /** The wordmark's height against the heading's font size. */
@@ -1130,9 +1096,16 @@ internal fun Shelf(
     Column(Modifier.padding(bottom = 26.dp)) {
         SectionHeader(shelf.title, shelf.subtitle, large = largeHeader)
         val isCurrentItem = shelf.items.playingItemMatcher(currentSong)
+        val videos = shelf.layout == ShelfLayout.VIDEO
+        val cardWidth = if (videos) VIDEO_CARD_WIDTH else SHELF_CARD_WIDTH
         ShelfRow(
             contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
+            modifier = Modifier.homeStrings(
+                card = cardWidth,
+                gap = 14.dp,
+                art = if (videos) cardWidth / VIDEO_ASPECT else cardWidth,
+            ),
         ) {
             leadingCard?.let { card -> item(key = "leading") { card() } }
             items(shelf.items) { item ->
@@ -1206,6 +1179,7 @@ fun VideoShelfCard(
             color = titleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.overStrings(),
         )
         Text(
             text = localizeCardSubtitle(item.subtitle),
@@ -1213,6 +1187,7 @@ fun VideoShelfCard(
             color = subtitleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.overStrings(),
         )
     }
 }
@@ -1415,7 +1390,7 @@ internal fun ShelfCard(
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false),
+                modifier = Modifier.weight(1f, fill = false).overStrings(),
             )
         }
         val displaySubtitle = localizeCardSubtitle(item.subtitle)
@@ -1425,6 +1400,7 @@ internal fun ShelfCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.overStrings(),
         )
     }
 }

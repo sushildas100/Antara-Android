@@ -468,6 +468,11 @@ object TvDimensions {
     val SafeMarginVertical = 22.dp
     val CardSpacing = 16.dp
     val ShelfSpacing = 24.dp
+
+    /** The room a row keeps over and under its cards, for the lifted one to grow into. */
+    val RowTop = 11.dp
+    val RowBottom = 14.dp
+
     val TopNavBarHeight = 51.dp
 
     /** Where scrolling content starts so its first row clears the floating tab bar. */

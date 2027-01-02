@@ -112,6 +112,8 @@ import com.sushil.antara.sharedui.resources.*
 import com.sushil.antara.ui.components.PAGE_GUTTER
 import com.sushil.antara.ui.components.rememberBlurredBackdrop
 import com.sushil.antara.ui.components.ShelfRow
+import com.sushil.antara.ui.components.homeStrings
+import com.sushil.antara.ui.components.overStrings
 import com.sushil.antara.ui.components.SectionHeaderSkeleton
 import com.sushil.antara.ui.components.ShimmerBox
 import com.sushil.antara.ui.components.contextClick
@@ -175,6 +177,7 @@ internal fun TopPicksShelf(
                 ShelfRow(
                     contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    modifier = Modifier.homeStrings(card = cardWidth, gap = 14.dp),
                     state = rowState,
                 ) {
                     itemsIndexed(picks, key = { index, pick -> "$index:${pick.kind}:${pick.title}" }) { index, pick ->
@@ -1577,6 +1580,7 @@ internal fun FindYourMoodShelf(
         ShelfRow(
             contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
+            modifier = Modifier.homeStrings(card = SHELF_CARD_WIDTH, gap = 14.dp, art = SHELF_CARD_WIDTH),
             state = rowState,
         ) {
             items(moods, key = { it.name }) { mood ->
@@ -1649,6 +1653,7 @@ private fun MoodTile(mood: TopPickMood, onClick: (TopPickMood, String) -> Unit, 
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.overStrings(),
         )
     }
 }
