@@ -61,9 +61,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -100,8 +104,8 @@ import com.sushil.antara.ui.components.PullToRefresh
 import com.sushil.antara.ui.components.SignInBanner
 import com.sushil.antara.ui.components.Snowfall
 import com.sushil.antara.ui.components.HomeEnding
-import com.sushil.antara.ui.components.SoundWave
-import com.sushil.antara.ui.components.BAR_GUTTER
+import com.sushil.antara.ui.components.HOME_SCENE_HEIGHT
+import com.sushil.antara.ui.components.HomeScene
 import com.sushil.antara.ui.components.feedMoreSkeleton
 import com.sushil.antara.ui.components.feedSkeleton
 import com.sushil.antara.ui.components.recentlyPlayedSkeleton
@@ -209,11 +213,6 @@ fun HomeScreen(
     onSantaCapTap: (() -> Unit)? = null,
     /** The feed has no more pages, so the scroll ends on [HomeEnding]. */
     atEnd: Boolean = false,
-    /**
-     * How wide the top bar's buttons stand at the trailing end, in px: the
-     * heading's [SoundWave] runs up to them. Zero until they are measured.
-     */
-    topActionsWidth: () -> Int = { 0 },
 ) {
     val occasion = rememberOccasion()
     // Each tap of the dressed mark starts a fresh flurry.
@@ -247,14 +246,15 @@ fun HomeScreen(
         state = pullState,
         modifier = Modifier.fillMaxSize(),
     ) {
+        // The heading sits higher than the other tabs' first row: pull the
+        // whole feed up by [HOME_TITLE_LIFT] with it.
+        val headingTop = (contentPadding.calculateTopPadding() - HOME_TITLE_LIFT).coerceAtLeast(0.dp)
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            // The heading sits higher than the other tabs' first row: pull the
-            // whole feed up by [HOME_TITLE_LIFT] with it.
             contentPadding = if (title != null) {
                 PaddingValues(
-                    top = (contentPadding.calculateTopPadding() - HOME_TITLE_LIFT).coerceAtLeast(0.dp),
+                    top = headingTop,
                     bottom = contentPadding.calculateBottomPadding(),
                 )
             } else {
@@ -262,7 +262,13 @@ fun HomeScreen(
             },
         ) {
             if (title != null) {
-                item { HomeTitle(title, replayYear, occasion, onMarkTap, isPlaying, topActionsWidth) }
+                item {
+                    HomeTitle(
+                        title, replayYear, occasion, onMarkTap, isPlaying,
+                        topInset = headingTop,
+                        sceneAlpha = { headingInView(listState) },
+                    )
+                }
             }
             if (!signedIn && onSignIn != null) {
                 item {
@@ -713,6 +719,10 @@ fun CompactTrackRow(
  * is where the app's mark lives. Its height is taken from the heading's own
  * font size rather than a fixed dp, so the two keep their proportion under the
  * system font scale.
+ *
+ * Behind it, from the top of the screen down to the row under it, is
+ * [HomeScene]. It belongs to this item so that it scrolls with the page to the
+ * pixel, and draws outside it, under the rows that follow.
  */
 @Composable
 private fun HomeTitle(
@@ -723,8 +733,10 @@ private fun HomeTitle(
     /** A tap on the mark while it is dressed up. */
     onMarkTap: () -> Unit = {},
     isPlaying: Boolean = false,
-    /** See [HomeScreen]. */
-    topActionsWidth: () -> Int = { 0 },
+    /** How far down the screen this item starts. */
+    topInset: Dp,
+    /** How much of the scene is left as the page scrolls, asked while drawing. */
+    sceneAlpha: () -> Float,
     modifier: Modifier = Modifier,
 ) {
     val style = MaterialTheme.typography.displayLarge
@@ -733,7 +745,17 @@ private fun HomeTitle(
     // heading makes room for what rises above it.
     val markHeight = if (occasion != null) logoHeight * FESTIVE_SCALE else logoHeight
     val topPadding = if (occasion != null) markHeight * FESTIVE_RISE + 4.dp else 8.dp
-    Column(modifier = modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = topPadding, bottom = 8.dp)) {
+    Box(modifier) {
+    HomeScene(
+        isPlaying = isPlaying,
+        dark = MaterialTheme.colorScheme.background.luminance() < 0.5f,
+        // Its foot is a set way below the mark, so the hills are behind the
+        // mark on every screen, and what is left above them is sky.
+        modifier = Modifier
+            .reachingUp(topInset, topInset + topPadding + markHeight + SCENE_BELOW_MARK)
+            .graphicsLayer { alpha = sceneAlpha() },
+    )
+    Column(modifier = Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = topPadding, bottom = 8.dp)) {
         // The wordmark, and the year story's button right after it when there
         // is a year to tell. Sized off the wordmark so the two keep their
         // proportion under the system font scale.
@@ -787,20 +809,6 @@ private fun HomeTitle(
                 Spacer(Modifier.width(14.dp))
                 ReplayYearButton(replayYear, height = logoHeight * 0.68f)
             }
-            // What is left of the row, up to the top bar's buttons. They hang
-            // above this row, so the wave climbs to meet them.
-            val density = LocalDensity.current
-            SoundWave(
-                isPlaying = isPlaying,
-                endRise = topPadding + TOP_ACTIONS_RISE,
-                endInset = {
-                    with(density) {
-                        val actions = topActionsWidth().toFloat().coerceAtLeast(TOP_ACTION_MIN.toPx())
-                        (BAR_GUTTER - PAGE_GUTTER + WAVE_GAP).toPx() + actions
-                    }
-                },
-                modifier = Modifier.padding(start = WAVE_GAP).weight(1f).height(markHeight),
-            )
         }
         // "Listen now" is hidden for now; the wordmark above stays.
         // Text(
@@ -809,16 +817,25 @@ private fun HomeTitle(
         //     color = MaterialTheme.colorScheme.onBackground,
         // )
     }
+    }
 }
 
-/** How far the top bar's buttons are centred above the top of the page's first row. */
-private val TOP_ACTIONS_RISE = 10.dp
+/** How far the scene goes on below the mark: past the chips, which its last trace lies under. */
+private val SCENE_BELOW_MARK = 79.5.dp
 
-/** The top bar's one button that is always there: the account photo. */
-private val TOP_ACTION_MIN = 44.dp
+/** Full width and [height] tall from [inset] above its place, taking up no room there. */
+private fun Modifier.reachingUp(inset: Dp, height: Dp): Modifier = layout { measurable, constraints ->
+    val tall = height.coerceAtLeast(HOME_SCENE_HEIGHT * 0.75f).roundToPx()
+    val scene = measurable.measure(Constraints.fixed(constraints.maxWidth, tall))
+    layout(constraints.maxWidth, 0) { scene.place(0, height.roundToPx() - tall - inset.roundToPx()) }
+}
 
-/** Clear space at either end of the wave. */
-private val WAVE_GAP = 12.dp
+/** 1 with the page at its top, falling to 0 as its heading leaves the screen. */
+private fun headingInView(state: LazyListState): Float {
+    val layout = state.layoutInfo
+    val heading = layout.visibleItemsInfo.firstOrNull { it.index == 0 } ?: return 0f
+    return (1f + heading.offset.toFloat() / (heading.size + layout.beforeContentPadding)).coerceIn(0f, 1f)
+}
 
 /** The wordmark's height against the heading's font size. */
 private const val LOGO_TO_FONT = 0.9f
