@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -57,6 +59,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.sushil.antara.data.model.artworkAt
 import com.sushil.antara.sharedui.resources.Res
@@ -87,12 +90,26 @@ class AccountCardIcons(val manage: ImageVector, val settings: ImageVector)
 
 class AccountCardLabels(
     val add: String,
+    val addAccount: String,
     val manage: String,
     val settings: String,
     val done: String,
     val signOut: String,
     val selected: String,
 )
+
+/** As many of a name's words as there is room for under its photo. The whole of it is under the line. */
+fun photoName(name: String): String {
+    val words = name.trim().split(Regex("\\s+"))
+    var short = words.first()
+    for (word in words.drop(1)) {
+        if (short.length + 1 + word.length > NAME_ROOM) break
+        short += " $word"
+    }
+    return short
+}
+
+private const val NAME_ROOM = 13
 
 /** A photo's place on the line, in the card's own parts: its middle, and its width. */
 data class Pegged(val middle: Float, val width: Float)
@@ -153,7 +170,7 @@ fun AccountCard(
             }
         }
         Text(
-            if (managing) labels.manage else current?.name ?: labels.add,
+            if (managing) labels.manage else current?.name ?: labels.addAccount,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = ink,
@@ -169,13 +186,19 @@ fun AccountCard(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
-        Row(Modifier.padding(14.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val each = Modifier.weight(1f)
-            if (managing) {
-                CardButton(null, labels.done, ink, each) { managing = false }
-            } else {
-                if (logins.isNotEmpty()) CardButton(icons.manage, labels.manage, ink, each) { managing = true }
-                CardButton(icons.settings, labels.settings, ink, each, onSettings)
+        val manage = @Composable { at: Modifier -> CardButton(icons.manage, labels.manage, ink, at) { managing = true } }
+        val settings = @Composable { at: Modifier -> CardButton(icons.settings, labels.settings, ink, at, onSettings) }
+        val whole = Modifier.fillMaxWidth()
+        Column(whole.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            when {
+                managing -> CardButton(null, labels.done, ink, whole) { managing = false }
+                logins.isEmpty() -> settings(whole)
+                // Large text has no room for two beside each other.
+                LocalDensity.current.fontScale > 1.15f -> { manage(whole); settings(whole) }
+                else -> Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    manage(Modifier.weight(1.3f).fillMaxHeight())
+                    settings(Modifier.weight(1f).fillMaxHeight())
+                }
             }
         }
     }
@@ -208,7 +231,7 @@ private fun Line(
                 val top = 68 + SAG * hungAt(place.middle * part.value, line.length * part.value) + 15
                 Photo(
                     photo = photo,
-                    name = photo?.name ?: labels.add,
+                    name = photo?.let { photoName(it.name) } ?: labels.add,
                     says = when {
                         photo == null -> labels.add
                         managing -> "${labels.signOut}, ${photo.name}"
@@ -249,7 +272,11 @@ private fun Photo(
     val picture = width - edge * 2
     val chosen = photo?.selected == true && !managing
     // Written on the photo, which does not grow with the phone's text size. Its name is also under the line, which does.
-    val letters = with(LocalDensity.current) { maxOf(width * 0.115f, part * 21).toSp() }
+    val letters = with(LocalDensity.current) { 
+        // "Add" is a longer word in some languages, and its photo the smallest.
+        val fit = if (photo == null) (9.5f / name.length).coerceAtMost(1f) else 1f
+        (maxOf(width * 0.115f, part * 21) * fit).toSp()
+    }
     val initial = with(LocalDensity.current) { (picture * 0.5f).toSp() }
     Box(modifier.size(width, width * 1.28f)) {
         val paper = RoundedCornerShape(part * 12)
@@ -287,6 +314,7 @@ private fun Photo(
                     color = Color(0xFF17171B),
                     fontSize = letters,
                     lineHeight = letters * 1.15f,
+                    letterSpacing = 0.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     maxLines = 1,

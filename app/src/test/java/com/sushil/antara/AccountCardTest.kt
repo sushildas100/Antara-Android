@@ -1,6 +1,7 @@
 package com.sushil.antara
 
 import com.sushil.antara.ui.components.pegLine
+import com.sushil.antara.ui.components.photoName
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,5 +35,14 @@ class AccountCardTest {
                 assertTrue(next.middle - next.width / 2 - (one.middle + one.width / 2) >= 24f - 0.01f)
             }
         }
+    }
+
+    @Test
+    fun aLongNameKeepsItsFirstWords() {
+        assertEquals("Sushil Kumar", photoName("Sushil Kumar Das"))
+        assertEquals("Antara Music", photoName(" Antara  Music "))
+        assertEquals("Ada", photoName("Ada"))
+        assertEquals("Wolfeschlegelstein", photoName("Wolfeschlegelstein Band"))
+        assertEquals("", photoName(""))
     }
 }

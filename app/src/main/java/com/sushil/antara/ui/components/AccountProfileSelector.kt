@@ -75,6 +75,7 @@ fun AccountProfileSelector(
             logins = logins,
             labels = AccountCardLabels(
                 add = stringResource(R.string.connect_addon_add),
+                addAccount = stringResource(R.string.add_account),
                 manage = stringResource(R.string.manage_accounts),
                 settings = stringResource(R.string.settings),
                 done = stringResource(R.string.done),
