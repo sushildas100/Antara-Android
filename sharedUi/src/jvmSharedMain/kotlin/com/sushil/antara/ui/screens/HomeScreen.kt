@@ -100,10 +100,7 @@ import com.sushil.antara.ui.components.PullToRefresh
 import com.sushil.antara.ui.components.SignInBanner
 import com.sushil.antara.ui.components.Snowfall
 import com.sushil.antara.ui.components.HomeEnding
-import com.sushil.antara.ui.components.LocalHomeStrings
 import com.sushil.antara.ui.components.homeHeadString
-import com.sushil.antara.ui.components.homeStrings
-import com.sushil.antara.ui.components.overStrings
 import com.sushil.antara.ui.components.feedMoreSkeleton
 import com.sushil.antara.ui.components.feedSkeleton
 import com.sushil.antara.ui.components.recentlyPlayedSkeleton
@@ -232,7 +229,6 @@ fun HomeScreen(
     CompositionLocalProvider(
         LocalArtworkMotion provides (artworkMotion && feedReady),
         LocalArtworkImages provides feedReady,
-        LocalHomeStrings provides MaterialTheme.colorScheme.background,
     ) {
     // The loops also hold still while the feed is being scrolled — see
     // LocalArtworkScrolling for why that is asked rather than provided.
@@ -715,8 +711,7 @@ fun CompactTrackRow(
  * font size rather than a fixed dp, so the two keep their proportion under the
  * system font scale.
  *
- * Across it runs a loop of the tape that comes down the rest of the page: see
- * [homeHeadString].
+ * Across it runs a loop of the cassette's tape: see [homeHeadString].
  */
 @Composable
 private fun HomeTitle(
@@ -737,7 +732,7 @@ private fun HomeTitle(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .homeHeadString(markFoot = topPadding + markHeight)
+            .homeHeadString(MaterialTheme.colorScheme.background, markFoot = topPadding + markHeight)
             .padding(start = PAGE_GUTTER, end = PAGE_GUTTER, top = topPadding, bottom = 8.dp),
     ) {
         // The wordmark, and the year story's button right after it when there
@@ -1096,16 +1091,9 @@ internal fun Shelf(
     Column(Modifier.padding(bottom = 26.dp)) {
         SectionHeader(shelf.title, shelf.subtitle, large = largeHeader)
         val isCurrentItem = shelf.items.playingItemMatcher(currentSong)
-        val videos = shelf.layout == ShelfLayout.VIDEO
-        val cardWidth = if (videos) VIDEO_CARD_WIDTH else SHELF_CARD_WIDTH
         ShelfRow(
             contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.homeStrings(
-                card = cardWidth,
-                gap = 14.dp,
-                art = if (videos) cardWidth / VIDEO_ASPECT else cardWidth,
-            ),
         ) {
             leadingCard?.let { card -> item(key = "leading") { card() } }
             items(shelf.items) { item ->
@@ -1179,7 +1167,6 @@ fun VideoShelfCard(
             color = titleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.overStrings(),
         )
         Text(
             text = localizeCardSubtitle(item.subtitle),
@@ -1187,7 +1174,6 @@ fun VideoShelfCard(
             color = subtitleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.overStrings(),
         )
     }
 }
@@ -1390,7 +1376,7 @@ internal fun ShelfCard(
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false).overStrings(),
+                modifier = Modifier.weight(1f, fill = false),
             )
         }
         val displaySubtitle = localizeCardSubtitle(item.subtitle)
@@ -1400,7 +1386,6 @@ internal fun ShelfCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.overStrings(),
         )
     }
 }
