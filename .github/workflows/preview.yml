@@ -1,0 +1,20 @@
+name: Preview
+on:
+  push:
+    branches: [render-preview]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { java-version: '17', distribution: temurin }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: touch local.properties && chmod +x gradlew && ./gradlew :sharedUi:jvmTest --tests '*AccountPreview*' --continue
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: |
+            sharedUi/build/preview/*.png
+            sharedUi/build/test-results/jvmTest/TEST*.xml

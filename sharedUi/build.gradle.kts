@@ -91,6 +91,9 @@ kotlin {
         jvmTest.dependencies {
             implementation(kotlin("test"))
             implementation("junit:junit:4.13.2")
+            implementation("org.jetbrains.compose.desktop:desktop-jvm-linux-x64:1.12.0")
+            implementation("org.jetbrains.compose.ui:ui-test:1.12.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.9.0") // ui-test
         }
         androidMain.dependencies {
             // The phone's own versions, so nothing here moves them.
