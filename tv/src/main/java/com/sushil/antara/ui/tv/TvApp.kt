@@ -444,8 +444,6 @@ private fun TvMainShell(
                             TvDestination.HOME -> TvHomeScreen(
                                 viewModel = viewModel,
                                 mediaController = mediaController,
-                                isPlaying = playerState.isPlaying,
-                                inView = !covered && activeDetail == null,
                                 onNavigateToDetail = openDetail,
                                 onNavigateToNowPlaying = openNowPlaying,
                             )
