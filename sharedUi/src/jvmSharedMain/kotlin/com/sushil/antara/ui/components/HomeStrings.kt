@@ -108,6 +108,32 @@ internal fun Modifier.homeHeadString(markFoot: Dp): Modifier {
 fun Modifier.tvHeadString(page: Color): Modifier =
     stringsBehind(page, weight = TV_WEIGHT) { width, _ -> listOf(tvHeadString(width)) }
 
+/** One length of the tape hung from side to side, [weight] as wide as on Home. [hungAt] tells how low it hangs. */
+internal fun Modifier.hungString(page: Color, top: Dp, sag: Dp, weight: Float): Modifier =
+    stringsBehind(page, weight) { width, _ ->
+        val (low, end) = top.value + sag.value to width + OUT
+        listOf(
+            StringRun(-OUT, top.value, lit = 1f)
+                .to(width * HUNG, low, width * (1 - HUNG), low, end, top.value),
+        )
+    }
+
+/** How far under its ends a [hungString] is at [x] across [width], for each 1 of its sag. */
+internal fun hungAt(x: Float, width: Float): Float {
+    var (from, to) = 0f to 1f
+    repeat(16) {
+        val t = (from + to) / 2
+        val s = 1 - t
+        val at = s * s * s * -OUT + 3 * s * s * t * width * HUNG +
+            3 * s * t * t * width * (1 - HUNG) + t * t * t * (width + OUT)
+        if (at < x) from = t else to = t
+    }
+    return 3 * from * (1 - from)
+}
+
+/** Where along its width a hung string bends, from either end. */
+private const val HUNG = 0.22f
+
 /** Turns the strings on for [content]'s rows, on a page of colour [page]. */
 @Composable
 fun ProvideHomeStrings(page: Color, content: @Composable () -> Unit) {
