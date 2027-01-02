@@ -49,8 +49,8 @@ class AccountPreview {
 
     private fun person(n: String, on: Boolean = false) = AccountPhoto(n, "@" + n.lowercase().replace(" ", ""), null, on) {}
     private val me = person("Sushil Kumar Das", true)
-    private val en = AccountCardLabels("Add", "Manage accounts", "Settings", "Done", "Sign out", "Selected")
-    private val de = AccountCardLabels("Hinzufügen", "Konten verwalten", "Einstellungen", "Fertig", "Abmelden", "Aktiv")
+    private val en = AccountCardLabels("Add", "Add account", "Manage accounts", "Settings", "Done", "Sign out", "Selected")
+    private val de = AccountCardLabels("Hinzufügen", "Konto hinzufügen", "Konten verwalten", "Einstellungen", "Fertig", "Abmelden", "Aktiv")
 
     private fun shoot(name: String, dark: Boolean, people: List<AccountPhoto>, widthDp: Int = 360, rtl: Boolean = false, manage: Boolean = false, labels: AccountCardLabels = en, fontScale: Float = 1f) =
         runSkikoComposeUiTest(androidx.compose.ui.geometry.Size(widthDp * 2f, 460 * 2f), Density(2f, fontScale)) {
