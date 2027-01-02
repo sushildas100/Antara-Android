@@ -1326,8 +1326,6 @@ private fun AntaraApp(
     // Pull-to-refresh: the drag lives with the feed, but the indicator is the
     // line under the top bar, so the state has to be visible to both.
     val homePull = rememberPullToRefreshState()
-    // The top bar's buttons, for Home's sound wave to run up to. Read only as it draws.
-    val topActionsWidth = remember { mutableIntStateOf(0) }
     val explorePull = rememberPullToRefreshState()
     val libraryPull = rememberPullToRefreshState()
     val mixesPull = rememberPullToRefreshState()
@@ -3744,7 +3742,6 @@ private fun AntaraApp(
                                     onLoadMore = if (selectedHomeChip != null) viewModel::loadMoreHomeChip else viewModel::loadMoreHome,
                                     loadingMore = if (selectedHomeChip != null) homeChipLoadingMore else homeLoadingMore,
                                     atEnd = if (selectedHomeChip != null) !homeChipHasMore else !homeHasMore,
-                                    topActionsWidth = { topActionsWidth.intValue },
                                     chips = homeChips,
                                     selectedChip = selectedHomeChip,
                                     onChipSelect = if (hideHomeChips) null else { chip ->
@@ -4205,7 +4202,6 @@ private fun AntaraApp(
                         pullFraction = { currentPull?.distanceFraction ?: 0f },
                         // The same step the back gesture takes — see [goBack] —
                         // offered on anything pushed over a tab.
-                        onActionsWidth = { topActionsWidth.intValue = it },
                         onBack = when {
                             route != null || detail != null || selectedMoodGenre != null -> goBack
                             else -> null

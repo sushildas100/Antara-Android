@@ -1,16 +1,21 @@
 package com.sushil.antara.ui.tv.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -21,6 +26,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.media3.session.MediaController
 import com.sushil.antara.data.model.BrowseType
@@ -30,11 +36,15 @@ import com.sushil.antara.data.model.Song
 import com.sushil.antara.data.model.UiState
 import com.sushil.antara.playback.playSongs
 import com.sushil.antara.ui.MainViewModel
+import com.sushil.antara.ui.components.HOME_SCENE_HEIGHT
+import com.sushil.antara.ui.components.HomeScene
+import com.sushil.antara.ui.screens.LocalArtworkMotion
 import com.sushil.antara.ui.tv.components.TvActivityIndicator
 import com.sushil.antara.ui.tv.components.TvCard
 import com.sushil.antara.ui.tv.components.TvChromeScrollEffect
 import com.sushil.antara.ui.tv.components.TvEmptyState
 import com.sushil.antara.ui.tv.components.TvErrorState
+import com.sushil.antara.ui.tv.components.LocalTvChrome
 import com.sushil.antara.ui.tv.components.ProvideTvFeedScrolling
 import com.sushil.antara.ui.tv.components.TvLockup
 import com.sushil.antara.ui.tv.components.TvShelf
@@ -50,6 +60,9 @@ fun TvHomeScreen(
     onNavigateToDetail: (browseId: String, title: String, subtitle: String, thumbnailUrl: String?, type: BrowseType) -> Unit,
     onNavigateToNowPlaying: () -> Unit,
     modifier: Modifier = Modifier,
+    isPlaying: Boolean = false,
+    /** Off while the player or a pushed page is over this one, which then holds still. */
+    inView: Boolean = true,
 ) {
     val homeState by viewModel.home.collectAsState()
     val loadingMore by viewModel.homeLoadingMore.collectAsState()
@@ -73,6 +86,7 @@ fun TvHomeScreen(
             } else {
                 TvShelfFeed(
                     shelves = state.data,
+                    backdrop = { listState -> TvHomeScene(listState, isPlaying, inView) },
                     loadingMore = loadingMore,
                     onNearEnd = { viewModel.loadMoreHome() },
                     onPlaySong = { song ->
@@ -98,6 +112,35 @@ fun TvHomeScreen(
         )
     }
 }
+
+/**
+ * [HomeScene] behind the tab bar and the first shelf. It stands higher than on
+ * the phone, so that the hills behind the shelf's title are the dark near ones,
+ * and has its sun clear of the tab bar. It leaves with the bar as the page scrolls.
+ */
+@Composable
+private fun TvHomeScene(listState: LazyListState, isPlaying: Boolean, inView: Boolean) {
+    val chrome = LocalTvChrome.current
+    val shown by animateFloatAsState(if (chrome.contentScrolled) 0f else 1f, tween(260), label = "homeScene")
+    val moving by remember { derivedStateOf { shown > 0f } }
+    CompositionLocalProvider(LocalArtworkMotion provides (inView && moving)) {
+        HomeScene(
+            isPlaying = isPlaying,
+            dark = true,
+            sunAt = 0.8f,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(HOME_SCENE_HEIGHT)
+                .graphicsLayer {
+                    alpha = shown
+                    val scrolled = if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else 0
+                    translationY = -TV_SCENE_LIFT.toPx() - scrolled
+                },
+        )
+    }
+}
+
+private val TV_SCENE_LIFT = 24.dp
 
 /** Placeholder shelves while a feed loads. */
 @Composable
@@ -129,6 +172,8 @@ internal fun TvShelfFeed(
     loadingMore: Boolean = false,
     onNearEnd: (() -> Unit)? = null,
     header: (@Composable () -> Unit)? = null,
+    /** Drawn behind the shelves, at the top of the screen. */
+    backdrop: (@Composable (LazyListState) -> Unit)? = null,
 ) {
     val listState = rememberLazyListState()
     TvChromeScrollEffect(listState)
@@ -142,6 +187,8 @@ internal fun TvShelfFeed(
         }
         LaunchedEffect(nearEnd, shelves.size) { if (nearEnd) onNearEnd() }
     }
+
+    backdrop?.invoke(listState)
 
     // The first shelf's cards rest just under its title: ContentTop, the title's
     // line, then the row's own top padding. Every focused shelf stops there.
