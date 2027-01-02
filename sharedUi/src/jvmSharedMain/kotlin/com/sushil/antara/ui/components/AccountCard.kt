@@ -77,6 +77,11 @@ import org.jetbrains.compose.resources.painterResource
  * card is the same on a small phone and a large one.
  */
 
+/** The colour along the top of the wall, for what the card is joined to there. */
+@Composable
+fun accountWall(): Color =
+    if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) Color(0xFF3A2F2A) else Color(0xFFEFE2D0)
+
 /** One account on the line. */
 class AccountPhoto(
     val name: String,

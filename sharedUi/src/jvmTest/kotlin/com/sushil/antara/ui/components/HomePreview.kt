@@ -22,6 +22,9 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.sushil.antara.data.model.*
 import com.sushil.antara.ui.screens.HomeScreen
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
 import java.io.File
 import org.junit.Test
 
@@ -70,10 +73,10 @@ class HomePreview {
 
     private fun shoot(
         name: String, dark: Boolean, playing: Boolean, end: Boolean, widthDp: Int = 360, heightDp: Int = 480, fest: Boolean = false, scrollDp: Int = 0,
-        actionsDp: Int = 44, rtl: Boolean = false, swipe: Boolean = false, times: List<Int> = listOf(2000),
+        actionsDp: Int = 44, rtl: Boolean = false, swipe: Boolean = false, times: List<Int> = listOf(2000), open: Float? = null, two: Boolean = false, noButton: Boolean = false, fontScale: Float = 1f,
     ) {
         previewPlain = !fest
-        runSkikoComposeUiTest(androidx.compose.ui.geometry.Size(widthDp * 2f, heightDp * 2f), Density(2f)) {
+        runSkikoComposeUiTest(androidx.compose.ui.geometry.Size(widthDp * 2f, heightDp * 2f), Density(2f, fontScale)) {
         mainClock.autoAdvance = false
         setContent {
             CompositionLocalProvider(
@@ -107,6 +110,24 @@ class HomePreview {
                             Modifier.align(Alignment.TopEnd).padding(top = 36.dp, end = 16.dp)
                                 .size(actionsDp.dp, 44.dp).background(Color.Gray, CircleShape),
                         )
+                        if (open != null) {
+                            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .48f * open))) {
+                                val x = if (rtl) 38f else widthDp - 38f
+                                JoinedCard(
+                                    button = if (noButton) null else androidx.compose.ui.geometry.Offset(x * 2, 58f * 2), open = { open }, paper = accountWall(),
+                                    edge = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f), faceSize = 38.dp, faceFrom = 28.dp, onFace = {},
+                                    face = { Box(Modifier.fillMaxSize().background(Color(0xFF35618E), CircleShape)) },
+                                ) {
+                                    AccountCard(
+                                        photos = listOf(AccountPhoto("Sushil Kumar Das", "@sushilkumardas5664", null, true) {}) + if (two) listOf(AccountPhoto("Antara Music", "@antara", null) {}) else emptyList(),
+                                        logins = listOf(AccountPhoto("Sushil Kumar Das", "@sushilkumardas5664", null) {}),
+                                        labels = AccountCardLabels("Add", "Add account", "Manage accounts", "Settings", "Done", "Sign out", "Selected"),
+                                        icons = AccountCardIcons(Icons.Rounded.Group, Icons.Rounded.Settings), onAdd = {}, onSettings = {},
+                                        modifier = Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -127,41 +148,12 @@ class HomePreview {
     }
 
     private fun shelf(title: String, layout: ShelfLayout = ShelfLayout.CARDS) = HomeShelf(title, List(8) { ShelfItem(listOf("Night Drive", "Monsoon Tape and Other Songs", "Golden Hour", "Blue Room", "Haldi", "Late Train", "Gulmohar", "Low Tide")[it], listOf("Album", "Single • Meera", "Aarav")[it % 3], null, if (layout == ShelfLayout.CARDS) null else "v$title$it", "b$title$it") }, layout = layout)
-    @Test fun light() = shoot("light", false, true, false, heightDp = 2700, times = listOf(1000))
-    @Test fun dark() = shoot("dark", true, true, false, heightDp = 2700, times = listOf(1000))
-    @Test fun big() = shoot("big", true, true, false, widthDp = 412, heightDp = 1500, times = listOf(1000))
-    @Test fun small() = shoot("small", false, true, false, widthDp = 320, heightDp = 1500, times = listOf(1000))
-    @Test fun fest() = shoot("fest", false, true, false, fest = true, times = listOf(1000))
-    @Test fun scrolled() = shoot("scrolled", true, true, false, heightDp = 800, scrollDp = 120, times = listOf(1000))
-    @Test fun rtl() = shoot("rtl", true, true, false, rtl = true, heightDp = 1200, times = listOf(1000))
-    @Test fun wide() = shoot("wide", false, true, false, widthDp = 900, heightDp = 1500, times = listOf(1000))
-    @Test fun swiped() = shoot("swiped", false, true, false, heightDp = 1200, swipe = true, times = listOf(1000))
-    @Test fun tv() {
-        runSkikoComposeUiTest(androidx.compose.ui.geometry.Size(1920f, 1080f), Density(2f)) {
-            mainClock.autoAdvance = false
-            setContent {
-                CompositionLocalProvider(LocalLifecycleOwner provides owner) {
-                    Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFF2A2A30), Color(0xFF08080B))))) {
-                        Spacer(Modifier.fillMaxWidth().height(69.dp).tvHeadString(Color.Black))
-                        Box(Modifier.padding(start = 38.dp, top = 24.dp).size(32.dp, 21.dp).background(Color.White))
-                        Box(Modifier.align(Alignment.TopCenter).padding(top = 18.dp).size(430.dp, 37.dp).background(Color.White.copy(alpha = 0.08f), CircleShape))
-                        Box(Modifier.align(Alignment.TopEnd).padding(top = 18.dp, end = 38.dp).size(32.dp).background(Color.Gray, CircleShape))
-                        Column(Modifier.padding(top = 69.dp), verticalArrangement = Arrangement.spacedBy(13.dp)) {
-                            listOf(Triple(163.dp, 51.dp, false), Triple(131.dp, 37.dp, true)).forEach { (w, more, named) ->
-                                Column {
-                                    Text("Top Picks for You", Modifier.padding(start = 38.dp), color = Color.White, fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 20.sp)
-                                    Row(Modifier.fillMaxWidth().wrapContentWidth(Alignment.Start, unbounded = true).padding(start = 38.dp, top = 11.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                                        repeat(8) { Column(Modifier.size(w, w + more)) { Box(Modifier.size(w, if (named) w else w + more).background(Color(0xFF7B2FF7), androidx.compose.foundation.shape.RoundedCornerShape(10.dp))); if (named) Text("Monsoon Tape", color = Color.White, fontSize = 12.sp) } }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            mainClock.advanceTimeBy(500)
-            val png = org.jetbrains.skia.Image.makeFromBitmap(onRoot().captureToImage().asSkiaBitmap()).encodeToData()!!.bytes
-            File(File("build/preview").apply { mkdirs() }, "tv.png").writeBytes(png)
-        }
-    }
+    private fun card(name: String, open: Float, dark: Boolean = true, w: Int = 360, h: Int = 620, rtl: Boolean = false, two: Boolean = false, noButton: Boolean = false, font: Float = 1f) =
+        shoot(name, dark, true, false, widthDp = w, heightDp = h, rtl = rtl, times = listOf(800), open = open, two = two, noButton = noButton, fontScale = font)
+    @Test fun steps() { for (o in listOf(5, 15, 30, 50, 75, 100)) { card("d$o", o / 100f); card("l$o", o / 100f, dark = false) } }
+    @Test fun rtl() { card("rtl50", .5f, rtl = true, two = true); card("rtl100", 1f, rtl = true, two = true) }
+    @Test fun small() = card("small", 1f, dark = false, w = 320, h = 480, font = 1.4f, two = true)
+    @Test fun wide() = card("wide", 1f, w = 800, h = 600)
+    @Test fun flat() = card("flat", 1f, w = 740, h = 340)
+    @Test fun lost() = card("lost", 1f, noButton = true)
 }

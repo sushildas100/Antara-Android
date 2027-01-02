@@ -344,6 +344,8 @@ import com.sushil.antara.ui.player.MixViewRequest
 import com.sushil.antara.ui.player.MusicVideoEngine
 import com.sushil.antara.ui.player.PlayerSheetMotion
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.graphics.Shape
@@ -734,6 +736,8 @@ private fun AntaraApp(
     var showAppLanguage by remember { mutableStateOf(false) }
     var showTranslationLanguage by remember { mutableStateOf(false) }
     var showAccountSelector by remember { mutableStateOf(false) }
+    // The middle of the top bar's account photo, which the selector opens out of.
+    var accountButton by remember { mutableStateOf<Offset?>(null) }
     var showListenBrainzLogin by remember { mutableStateOf(false) }
     var showLastfmLogin by remember { mutableStateOf(false) }
     var showResonanceLogin by remember { mutableStateOf(false) }
@@ -4485,6 +4489,9 @@ private fun AntaraApp(
                                         } else navigator.push(AppRoute.Settings)
                                     },
                                     onSwipeProfile = { forward -> viewModel.stepProfile(forward) },
+                                    modifier = Modifier.onGloballyPositioned {
+                                        accountButton = it.positionInRoot() + Offset(it.size.width / 2f, it.size.height / 2f)
+                                    },
                                 )
                             }
                         },
@@ -6057,7 +6064,6 @@ private fun AntaraApp(
         }
 
         if (showAccountSelector) {
-            BackHandler { showAccountSelector = false }
             AccountProfileSelector(
                 accounts = googleAccounts,
                 activeAccountId = activeAccountId,
@@ -6076,6 +6082,8 @@ private fun AntaraApp(
                     navigator.push(AppRoute.Settings)
                 },
                 onDismiss = { showAccountSelector = false },
+                photo = account?.thumbnailUrl,
+                button = accountButton,
             )
         }
 
